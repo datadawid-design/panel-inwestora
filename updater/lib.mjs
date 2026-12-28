@@ -158,6 +158,14 @@ export function parseKraken(j) {
   return dedupeSort(out);
 }
 
+// bieżący kurs: zastępuje ostatnią świecę z tej samej daty (trwająca sesja) albo dopisuje nowy dzień
+export function putLast(series, p) {
+  const last = series[series.length - 1];
+  if (!last || p.d > last.d) series.push(p);
+  else if (p.d === last.d) series[series.length - 1] = p;
+  return series;
+}
+
 // ---------- magazyn historii (data/history.json) ----------
 // primary = true (Yahoo): seria zastępuje zapis w całości (pełna, spójna historia z jednego źródła);
 // źródła zapasowe odświeżają tylko ostatni zapisany dzień i dopisują nowsze — nie przepisują starszej historii (np. inne rolowanie kontraktów).

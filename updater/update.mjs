@@ -118,7 +118,7 @@ async function cnbc(alt) {
     const q = await getJSON(`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(alt.symbol)}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json`);
     const fq = q?.FormattedQuoteResult?.FormattedQuote?.[0];
     const v = L.num(fq?.last), d = String(fq?.last_time || '').slice(0, 10);
-    if (Number.isFinite(v) && v > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && d > series[series.length - 1].d) series.push({ d, c: v, a: v });
+    if (Number.isFinite(v) && v > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d)) L.putLast(series, { d, c: v, a: v });
   } catch { /* sama historia wystarczy */ }
   return { currency: alt.currency || null, series };
 }
@@ -128,7 +128,7 @@ async function biznesradar(alt) {
   try {
     await sleep(GAP_MS);
     const q = L.parseBiznesRadarQuote(await getText(`https://www.biznesradar.pl/notowania/${encodeURIComponent(alt.symbol)}`));
-    if (q.d > series[series.length - 1].d) series.push({ d: q.d, c: q.c, a: q.c });
+    L.putLast(series, { d: q.d, c: q.c, a: q.c });
   } catch { /* sama tabela wystarczy */ }
   return { currency: 'PLN', series };
 }
@@ -249,7 +249,7 @@ for (const sym of ySyms) {
         strikes.set(alt.provider, 0);
       } catch (e) { strikes.set(alt.provider, (strikes.get(alt.provider) || 0) + 1); throw e; }
       const m = L.mergeHistory(stored, p.series, { primary: false, keepFrom: KEEP_FROM });
-      symRes.set(sym, { series: m.series, src: `${ALT_LABEL[alt.provider]} ${alt.symbol || alt.pair || alt.isin || alt.id}` + (stored.length ? ` (+${m.added} dni do historii, zgodność ${m.overlap} wspólnych dni, mediana różnicy ${m.med_diff_pct ?? '—'}%)` : ''), note, currency: f.currency });
+      symRes.set(sym, { series: m.series, src: `${ALT_LABEL[alt.provider]} ${alt.symbol || alt.pair || alt.isin || alt.id}`, src_check: stored.length ? `zgodność z zapisaną historią: ${m.overlap} wspólnych dni, mediana różnicy ${m.med_diff_pct ?? '—'}%, nowych dni ${m.added}` : null, note, currency: f.currency });
       provCount[alt.provider] = (provCount[alt.provider] || 0) + 1;
       break;
     } catch (e) { note += `; ${alt.provider}: ${e.message}`; }
@@ -262,7 +262,9 @@ for (const key of active) {
   const f = FEEDS[key];
   const r = symRes.get(f.symbol);
   if (r?.series?.length) {
-    results[key] = { ...L.buildItem(f, { series: r.series, currency: r.currency }, r.src), fresh: true, note: r.note };
+    const b = L.buildItem(f, { series: r.series, currency: r.currency }, r.src);
+    if (r.src_check) b.item.src_check = r.src_check;
+    results[key] = { ...b, fresh: true, note: r.note };
     continue;
   }
   let note = r?.note || 'brak źródła';

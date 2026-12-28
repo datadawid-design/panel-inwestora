@@ -235,3 +235,13 @@ test('magazyn historii: zapasowe źródło tylko dopisuje nowe dni i jest odrzuc
   assert.equal(L.mergeHistory(st, inc, { keepFrom: '2026-12-22' }).series.length, 3);
   assert.deepEqual(L.unpackHistory(L.packHistory(st)).map((p) => p.c), [100, 101, 102]);
 });
+
+test('putLast: kurs bieżący zastępuje świecę z tej samej daty, starszy jest ignorowany', () => {
+  const s = [{ d: '2026-12-24', c: 1 }, { d: '2026-12-28', c: 2 }];
+  L.putLast(s, { d: '2026-12-28', c: 3 });
+  assert.deepEqual(s.map((p) => p.c), [1, 3]);
+  L.putLast(s, { d: '2026-12-23', c: 9 });
+  assert.equal(s.length, 2);
+  L.putLast(s, { d: '2026-12-29', c: 4 });
+  assert.deepEqual(s.map((p) => p.d), ['2026-12-24', '2026-12-28', '2026-12-29']);
+});
