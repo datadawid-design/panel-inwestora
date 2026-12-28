@@ -1,0 +1,50 @@
+name: probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: probe
+        run: |
+          cat > p.mjs <<'JS'
+          const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+          const H={'User-Agent':UA,'Accept':'*/*','Accept-Language':'en-US,en;q=0.9'};
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          async function t(name,url,h=H){try{const r=await fetch(url,{headers:h,signal:AbortSignal.timeout(20000)});const b=await r.text();console.log(`## ${name} | ${r.status} | ${b.length} | ${b.slice(0,160).replace(/\s+/g,' ')}`);return {r,b}}catch(e){console.log(`## ${name} | EXC ${e.message}`)}}
+          const d0=Math.floor(Date.now()/1000)-800*86400, d1=Math.floor(Date.now()/1000);
+          await t('y8 q1 NVDA','https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=2y&interval=1d');
+          await t('y8 q2 NVDA','https://query2.finance.yahoo.com/v8/finance/chart/NVDA?range=2y&interval=1d');
+          await t('y8 q1 NVDA noUA','https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=2y&interval=1d',{});
+          await t('y8 q1 NVDA curlUA','https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=2y&interval=1d',{'User-Agent':'curl/8.5.0'});
+          await t('y7 spark q1','https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,CDR.WA,EUNL.DE,GC=F,BTC-USD&range=2y&interval=1d');
+          await t('y7 spark q2','https://query2.finance.yahoo.com/v7/finance/spark?symbols=NVDA,CDR.WA,EUNL.DE,GC=F,BTC-USD&range=2y&interval=1d');
+          await t('y8 spark q1','https://query1.finance.yahoo.com/v8/finance/spark?symbols=NVDA,CDR.WA&range=2y&interval=1d');
+          // crumb
+          const fc=await fetch('https://fc.yahoo.com/',{headers:H,redirect:'manual'}).catch(e=>null);
+          const ck=fc? (fc.headers.getSetCookie?.()||[]).map(c=>c.split(';')[0]).join('; '):'';
+          console.log('## fc.yahoo status',fc?.status,'cookie len',ck.length);
+          const cr=await t('getcrumb','https://query2.finance.yahoo.com/v1/test/getcrumb',{...H,Cookie:ck});
+          await sleep(1500);
+          if(cr) await t('y8 crumb q2','https://query2.finance.yahoo.com/v8/finance/chart/NVDA?range=2y&interval=1d&crumb='+encodeURIComponent(cr.b),{...H,Cookie:ck});
+          await sleep(1500);
+          if(cr) await t('y8 crumb q1 CDR','https://query1.finance.yahoo.com/v8/finance/chart/CDR.WA?range=2y&interval=1d&crumb='+encodeURIComponent(cr.b),{...H,Cookie:ck});
+          for(const s of ['cdr','etfbw20tr','aapl.us','xauusd','btcusd','eunl.de','10usy.b'])await t('stooq.pl '+s,`https://stooq.pl/q/d/l/?s=${s}&i=d`);
+          await t('stooq.com cdr','https://stooq.com/q/d/l/?s=cdr&i=d');
+          await t('cg market_chart 365','https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily');
+          await t('cg market_chart 730','https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=730&interval=daily');
+          for(const m of ['gold_pm','silver','platinum_pm','palladium_pm'])await t('lbma '+m,`https://prices.lbma.org.uk/json/${m}.json`);
+          await t('justetf EUNL','https://www.justetf.com/api/etfs/IE00B4L5Y983/performance-chart?locale=en&currency=EUR&valuesType=MARKET_VALUE&reduceData=false&includeDividends=false&features=DIVIDENDS&dateFrom=2024-12-01&dateTo=2026-12-31');
+          const NH={...H,'Accept':'application/json, text/plain, */*','Origin':'https://www.nasdaq.com','Referer':'https://www.nasdaq.com/'};
+          await t('nasdaq NVDA','https://api.nasdaq.com/api/quote/NVDA/historical?assetclass=stocks&fromdate=2024-12-01&todate=2026-12-31&limit=9999',NH);
+          await t('nasdaq VNQ','https://api.nasdaq.com/api/quote/VNQ/historical?assetclass=etf&fromdate=2024-12-01&todate=2026-12-31&limit=9999',NH);
+          await t('fred DGS10','https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10');
+          await t('bankier CDR','https://www.bankier.pl/new-charts/get-data?symbol=CDPROJEKT&intraday=false&type=area&max_period=true');
+          await t('bankier ETF','https://www.bankier.pl/new-charts/get-data?symbol=ETFBW20TR&intraday=false&type=area&max_period=true');
+          await t('nbp','https://api.nbp.pl/api/exchangerates/rates/a/usd/last/1/?format=json');
+          await t('ip','https://api.ipify.org');
+          JS
+          node p.mjs
