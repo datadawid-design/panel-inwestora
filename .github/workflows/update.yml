@@ -1,5 +1,7 @@
 name: Aktualizacja danych i publikacja
 on:
+  schedule:
+    - cron: '17 5 * * *'      # codziennie 05:17 UTC (06:17 lub 07:17 czasu warszawskiego)
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,11 +20,31 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Testy aktualizatora
+        run: node --test updater/test.mjs
+      - name: Pobranie notowań (bez kluczy i bez modelu)
+        if: github.event_name != 'push'
+        run: |
+          node updater/update.mjs || echo "::warning::Aktualizacja notowań nie powiodła się — strona zostaje z poprzednimi danymi"
+      - name: Zapis nowych notowań w repozytorium
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "panel-bot"
+          git config user.email "panel-bot@users.noreply.github.com"
+          git add data/live.js data/live.json data/track.json
+          git diff --cached --quiet || git commit -m "Notowania $(date -u +%F)"
+          git push
       - name: Złożenie strony
-        run: mkdir _site && cp index.html _site/
+        run: |
+          mkdir _site
+          cp -r index.html styles.css fonts.css robots.txt .nojekyll fonts js vendor data _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          include-hidden-files: true
       - id: deploy
         uses: actions/deploy-pages@v4

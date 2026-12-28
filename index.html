@@ -1,1 +1,55 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Panel Inwestora</title><body style="background:#000;color:#eee;font-family:system-ui;padding:40px">Panel Inwestora — strona w przygotowaniu.</body></html>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Inwestora — trendy, barometr i gdzie kupić</title>
+<meta name="description" content="Panel inwestora: trendujące ETF-y, akcje, obligacje, kruszce, nieruchomości, ruchomości i kryptowaluty, barometr opinii, ranking miejsc zakupu.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04110F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></span>
+      <div><h1>Panel Inwestora</h1><p class="sub">Trendy w siedmiu klasach aktywów, barometr opinii, ranking miejsc zakupu i zestawienie z własnymi decyzjami.</p></div>
+    </div>
+    <span class="livechip off" id="livechip" data-testid="livechip"></span>
+    <button class="btn" id="btn-undo" type="button" data-testid="btn-undo" disabled>Cofnij</button>
+    <button class="btn" id="btn-reset" type="button" data-testid="btn-reset" disabled>Resetuj układ</button>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Widoki panelu"></nav>
+  <section class="filterbar" aria-label="Filtry">
+    <div class="filters" id="filters"></div>
+    <p class="fresh" id="fresh" data-testid="freshness"></p>
+  </section>
+  <div class="workspace" id="workspace">
+    <main class="main" id="main">
+      <div class="backrow"><button class="btn" id="btn-back" type="button" data-testid="btn-back">← Wróć do panelu</button></div>
+      <div id="boards"></div>
+    </main>
+    <button class="divider" id="divider" type="button" role="separator" aria-orientation="vertical" aria-label="Szerokość panelu bocznego. Strzałki w lewo i prawo zmieniają szerokość." aria-valuemin="344" aria-valuemax="560" aria-valuenow="400" hidden></button>
+    <aside class="inspector" id="inspector" aria-label="Panel boczny kafla" hidden>
+      <div class="insp-head" id="insp-head"></div>
+      <div class="inspector-body" id="insp-body"></div>
+      <div class="insp-actions" id="insp-actions"></div>
+    </aside>
+  </div>
+  <p class="footnote">Materiał informacyjny, nie rekomendacja inwestycyjna. Notowania pobierane są automatycznie raz na dobę z bezpłatnych źródeł publicznych; opinie analityków i cenniki to stan na 28.12.2026. Barometr uśrednia opinie zewnętrznych źródeł i nie przewiduje przyszłości. Przy każdej tezie podany jest szacowany poziom prawdziwości. Dane osobiste są zaszyfrowane i widoczne tylko po podaniu hasła.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="vendor/chart.umd.js"></script>
+<script src="data/bundle.js"></script>
+<script src="data/live.js"></script>
+<script src="js/barometer.js"></script>
+<script src="js/model.js"></script>
+<script src="js/private.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/defs.js"></script>
+<script src="js/defs2.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
