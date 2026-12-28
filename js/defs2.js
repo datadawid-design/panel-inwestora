@@ -40,6 +40,16 @@
     },
     source: function () { return { text: H.SRC_OPINIONS + '\n\n' + SRC_TREND }; }, scopeNote: H.NA_RS });
 
+  defs.push({ id: 'confirmed', tab: 'overview', title: 'Warte uwagi: opinie i notowania mówią to samo', w: 60, h: 8, viz: { type: 'cards' }, options: { types: ['cards', 'table'] }, typeLabels: { cards: 'Karty pozycji' }, boxClass: 'winners',
+    result: function (v) { var rows = v.items.filter(function (i) { return i.baro.ok && i.voices >= 5 && i.signal === 'buy' && i.qKey === 'buy'; }).sort(function (a, b) { return b.score - a.score || b.q - a.q; }).slice(0, 8).map(function (i) { var ven = v.venues[i.classId], top = ven ? ven.rows.filter(function (r) { return !r.inactive && r.total !== null; })[0] : null; return { key: i.classId + ':' + i.id, name: i.name, ticker: i.ticker, classId: i.classId, classLabel: i.classLabel, color: i.color, score: +i.score.toFixed(2), voices: i.voices, q: i.q, m1: i.m1, y1: i.y1, risk: i.risk, where: top ? top.name : null, priceDate: i.priceDate }; });
+      return { columns: [{ key: 'name', label: 'Pozycja', type: 'name', subKey: 'ticker' }, { key: 'classLabel', label: 'Klasa', type: 'text' }, { key: 'score', label: 'Opinie (−2..+2)', type: 'num', digits: 2 }, { key: 'voices', label: 'Głosy', type: 'num', digits: 0 }, { key: 'q', label: 'Trend z notowań (−2..+2)', type: 'num', digits: 2 }, { key: 'm1', label: '1 mies.', type: 'pct' }, { key: 'y1', label: '1 rok', type: 'pct' }, { key: 'risk', label: 'Ryzyko', type: 'risk' }, { key: 'where', label: 'Najwyżej oceniane miejsce zakupu w klasie', type: 'text', nullText: '–' }],
+        rows: rows, note: 'Pozycje z co najmniej 5 głosami, sygnałem „kupuj” w opiniach i wzrostowym kierunkiem notowań — do ośmiu o najwyższym wyniku opinii. Zgodność dwóch sygnałów nie jest prognozą: w teście wstecznym sam trend nie dawał przewagi. Zwróć uwagę na ryzyko na karcie: większość tych pozycji to pojedyncze akcje.', empty: 'Przy tych filtrach żadna pozycja nie ma jednocześnie sygnału kupna w opiniach i wzrostowych notowań.' }; },
+    card: function (r, h) { return h.el('button', { type: 'button', class: 'win', style: '--c:' + r.color, 'data-testid': 'confirmed-' + r.key, onclick: function () { root.Panel.open(r.key); } }, [
+      h.el('span', { class: 'cl', text: r.classLabel + (r.risk === null ? '' : ' · ryzyko ' + r.risk + '/7') }), h.el('span', { class: 'nm', text: r.name }),
+      h.el('span', { class: 'sc' }, ['opinie ', h.el('b', { text: signed(r.score) }), ' (' + r.voices + ' gł.) · notowania ', h.el('b', { text: signed(r.q) })]),
+      h.el('span', { class: 'ru', text: '1 mies. ' + (r.m1 === null ? '–' : pct(r.m1, 1)) + ' · 1 rok ' + (r.y1 === null ? '–' : pct(r.y1, 1)) + (r.where ? ' · gdzie kupić: ' + r.where : '') })]); },
+    source: function () { return { text: H.SRC_OPINIONS + '\n\n' + SRC_TREND + '\n\n' + SRC_VENUES }; } });
+
   var HEAT = [['d1', '1 dzień', 3], ['w1', '1 tydzień', 6], ['m1', '1 miesiąc', 10], ['m3', '3 miesiące', 20], ['y1', '1 rok', 40]];
   defs.push({ id: 'heat', tab: 'overview', title: 'Mapa rynku', w: 60, h: 13, viz: { type: 'cards' }, options: { types: ['cards', 'table'] }, typeLabels: { cards: 'Mapa cieplna' }, boxClass: 'heat',
     result: function (v) { return { columns: [{ key: 'classLabel', label: 'Klasa', type: 'text' }, { key: 'name', label: 'Pozycja', type: 'name', subKey: 'ticker' }, { key: 'd1', label: '1 dzień', type: 'pct', nullText: '–' }, { key: 'w1', label: '1 tydz.', type: 'pct', nullText: '–' }, { key: 'm1', label: '1 mies.', type: 'pct' }, { key: 'm3', label: '3 mies.', type: 'pct' }, { key: 'y1', label: '1 rok', type: 'pct' }, { key: 'priceDate', label: 'Data notowania', type: 'date' }],
@@ -248,7 +258,7 @@
 
   /* ---------- kolejność kafli na zakładkach ---------- */
   var ORDER = {
-    overview: ['k_classes', 'k_items', 'k_sources', 'k_conf', 'baro_classes', 'pulse', 'heat', 'attention', 'perf_classes', 'summaries'],
+    overview: ['k_classes', 'k_items', 'k_sources', 'k_conf', 'baro_classes', 'pulse', 'confirmed', 'heat', 'attention', 'perf_classes', 'summaries'],
     trends: ['movers', 'trend_dist', 'ranking', 'detail', 'history'],
     barometer: ['k_b_age', 'k_b_same', 'k_b_opp', 'k_b_fg', 'op_donut', 'baro_dist', 'op_vs_trend', 'backtest', 'baro_parts', 'baro_items', 'sources'],
     venues: ['v_k_n', 'v_k_rates', 'v_k_best', 'v_k_cheap', 'v_winners', 'v_rank', 'v_radar', 'v_weights', 'v_cost', 'v_rates', 'v_notes'],
