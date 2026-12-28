@@ -267,14 +267,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "ANT",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "ANT",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "ANT",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -293,14 +293,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "NVDA",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "NVDA",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "NVDA",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -319,14 +319,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "SPCX",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "SPCX",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "SPCX",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -345,14 +345,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "AVGO",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "AVGO",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "AVGO",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -371,14 +371,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "MU",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "MU",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "MU",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -417,14 +417,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "PLTR",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "PLTR",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "PLTR",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -443,14 +443,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "META",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "META",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "META",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -469,14 +469,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "AMD",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "AMD",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "AMD",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -555,14 +555,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "GOOGL",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "GOOGL",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "GOOGL",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -581,14 +581,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "AMZN",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "AMZN",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "AMZN",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -607,14 +607,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "CRM",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "CRM",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "CRM",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -633,14 +633,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "UNH",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "UNH",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "UNH",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -659,14 +659,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "TSM",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "TSM",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "TSM",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -685,14 +685,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "ADBE",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "ADBE",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "ADBE",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -711,14 +711,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "NVO",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "NVO",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "NVO",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -737,14 +737,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "PYPL",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "PYPL",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "PYPL",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -763,14 +763,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "MELI",
-        "assetclass": "stocks"
-      },
-      {
         "provider": "cnbc",
         "symbol": "MELI",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "MELI",
+        "assetclass": "stocks"
       }
     ]
   },
@@ -1254,14 +1254,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "VNQ",
-        "assetclass": "etf"
-      },
-      {
         "provider": "cnbc",
         "symbol": "VNQ",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "VNQ",
+        "assetclass": "etf"
       }
     ]
   },
@@ -1480,14 +1480,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "IBIT",
-        "assetclass": "etf"
-      },
-      {
         "provider": "cnbc",
         "symbol": "IBIT",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "IBIT",
+        "assetclass": "etf"
       }
     ]
   },
@@ -1506,14 +1506,14 @@
     },
     "alt": [
       {
-        "provider": "nasdaq",
-        "symbol": "ETHA",
-        "assetclass": "etf"
-      },
-      {
         "provider": "cnbc",
         "symbol": "ETHA",
         "currency": "USD"
+      },
+      {
+        "provider": "nasdaq",
+        "symbol": "ETHA",
+        "assetclass": "etf"
       }
     ]
   },

@@ -56,11 +56,15 @@ async function yahooSpark(symbols) { // -> Map(symbol -> parsed)
       const j = await L.withRetry(async (k) => {
         const host = k % 2 === 0 ? 'query1' : 'query2';
         return getJSON(`https://${host}.finance.yahoo.com/v7/finance/spark?symbols=${batch.map(encodeURIComponent).join(',')}&range=5y&interval=1d`);
-      }, { baseMs: 2500 });
+      }, { baseMs: 2500, tries: 2 });
       for (const r of j?.spark?.result || []) {
         try { out.set(r.symbol, normalize(L.parseYahooChart({ chart: { result: r.response } }))); } catch { /* pojedynczy symbol bez danych */ }
       }
-    } catch (e) { console.log(`  [spark] partia ${i / 20 + 1} nieudana: ${e.message}`); }
+    } catch (e) {
+      console.log(`  [spark] partia ${i / 20 + 1} nieudana: ${e.message}`);
+      // 429 = blokada adresu IP runnera; kolejne partie i tak by jej nie ominęły
+      if (/429/.test(e.message)) { console.log('  [spark] limit 429 — pomijam pozostałe partie Yahoo'); break; }
+    }
     await sleep(GAP_MS);
   }
   return out;
