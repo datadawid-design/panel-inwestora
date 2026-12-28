@@ -34,13 +34,14 @@ jobs:
         run: |
           git config user.name "panel-bot"
           git config user.email "panel-bot@users.noreply.github.com"
-          git add data/live.js data/live.json data/track.json
+          git add data/live.js data/live.json data/track.json data/history.json
           git diff --cached --quiet || git commit -m "Notowania $(date -u +%F)"
           git push
       - name: Złożenie strony
         run: |
           mkdir _site
           cp -r index.html styles.css fonts.css robots.txt .nojekyll fonts js vendor data _site/
+          rm -f _site/data/history.json _site/data/track.json   # magazyn historii służy tylko aktualizatorowi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
