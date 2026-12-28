@@ -235,9 +235,9 @@
           interaction: { mode: kind === 'scatter' ? 'nearest' : 'index', intersect: false, axis: horizontal ? 'y' : 'x' },
           plugins: { legend: { display: false }, tooltip: { callbacks: {
             title: function (items) { if (kind === 'scatter') { var r = items[0].raw._r; return r.name || r.label || ''; } return items[0].label; },
-            label: function (c) { if (kind === 'scatter') return ((colBy[xKey] && colBy[xKey].label) || xKey) + ': ' + fmtNum(c.raw.x, 0) + ' · ' + c.dataset.label + ': ' + withUnit(fmtNum(c.raw.y, d), unit); var v = horizontal ? c.parsed.x : c.parsed.y; return c.dataset.label + ': ' + (v === null ? 'brak danych' : withUnit(fmtNum(v, d), unit)); } } } },
+            label: function (c) { if (kind === 'scatter') return ((colBy[xKey] && colBy[xKey].label) || xKey) + ': ' + fmtNum(c.raw.x, cfg.xDigits === undefined ? 0 : cfg.xDigits) + ' · ' + c.dataset.label + ': ' + withUnit(fmtNum(c.raw.y, d), unit); var v = horizontal ? c.parsed.x : c.parsed.y; return c.dataset.label + ': ' + (v === null ? 'brak danych' : withUnit(fmtNum(v, d), unit)); } } } },
           scales: scales },
-        plugins: [labelPlugin]
+        plugins: [labelPlugin, { id: 'quad', beforeDatasetsDraw: function (chart) { if (kind !== 'scatter' || !cfg.quadrants) return; var x0 = chart.scales.x.getPixelForValue(0), y0 = chart.scales.y.getPixelForValue(0), a = chart.chartArea, ctx = chart.ctx; ctx.save(); ctx.strokeStyle = '#3A4256'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, a.top); ctx.lineTo(x0, a.bottom); ctx.moveTo(a.left, y0); ctx.lineTo(a.right, y0); ctx.stroke(); ctx.restore(); } }]
       });
       t.chart = chart;
       var size = function () { var w = body.clientWidth, h = body.clientHeight; if (w > 0 && h > 0) chart.resize(w, h); };
