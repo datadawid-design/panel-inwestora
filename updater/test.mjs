@@ -192,3 +192,13 @@ test('zaokrąglenia: ceny 4 miejsca / 4 cyfry znaczące, null zostaje null', () 
   assert.equal(L.rp(null), null);
   assert.equal(L.r2(NaN), null);
 });
+
+test('parsery zapasowe: Nasdaq, justETF (bez weekendów), CoinGecko (przesunięcie daty)', () => {
+  const n = L.parseNasdaqRows([{ date: '12/28/2026', close: '$1,141.85' }, { date: '12/24/2026', close: '$140.00' }, { date: 'x', close: 'N/A' }]);
+  assert.deepEqual(n.map((p) => [p.d, p.c]), [['2026-12-24', 140], ['2026-12-28', 1141.85]]);
+  const j = L.parseJustEtf([{ date: '2026-12-25', value: { raw: 10 } }, { date: '2026-12-26', value: { raw: 10 } }, { date: '2026-12-28', value: { raw: 11 } }], 100);
+  assert.deepEqual(j.map((p) => [p.d, p.c]), [['2026-12-25', 1000], ['2026-12-28', 1100]]);
+  const g = L.parseCoinGecko([[Date.UTC(2026, 11, 27), 100], [Date.UTC(2026, 11, 28), 101], [Date.UTC(2026, 11, 28, 22, 5), 102]]);
+  assert.deepEqual(g.map((p) => [p.d, p.c]), [['2026-12-26', 100], ['2026-12-27', 101], ['2026-12-28', 102]]);
+  assert.throws(() => L.parseNasdaqRows(null));
+});

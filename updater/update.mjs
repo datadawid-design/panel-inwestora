@@ -17,8 +17,7 @@ const OUT_TRACK = path.join(ROOT, 'data', 'track.json');
 const FEEDS = JSON.parse(fs.readFileSync(path.join(HERE, 'feeds.json'), 'utf8'));
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-const TIMEOUT_MS = 20000;
-const CONCURRENCY = 4;
+const TIMEOUT_MS = 15000;
 const FAIL = new Set((process.env.PANEL_FAIL_SYMBOLS || '').split(',').map((s) => s.trim()).filter(Boolean));
 const DRY = process.env.PANEL_DRY_RUN === '1';
 const t0 = Date.now();
@@ -30,21 +29,82 @@ async function getJSON(url, headers = {}) {
   return r.json();
 }
 
-// 2 lata + zapas 45 dni (żeby test wsteczny sprzed 12 mies. miał pełne 12 mies. momentum)
+// ---------- łańcuch dostawców notowań ----------
+// 1) Yahoo spark (wsadowo, do 20 symboli na zapytanie — 3 zapytania zamiast ~60; najmniej podatne na 429)
+// 2) Yahoo chart v8 pojedynczo, po kolei, z odstępem i ciasteczkiem/crumbem
+// 3) zapasowe źródła z feeds.json → alt: Nasdaq (USA), justETF (UCITS w EUR/GBp), CoinGecko (krypto, 365 dni)
+// Wszędzie używane jest zamknięcie bez korekty (spark nie podaje adjclose) — spójnie niezależnie od dostawcy.
+const KEEP_DAYS = 730 + 45; // 2 lata + zapas na pełne momentum 12 mies. w teście wstecznym
 const PERIOD2 = Math.floor(Date.now() / 1000);
-const PERIOD1 = PERIOD2 - (730 + 45) * 86400;
-const yahooCache = new Map();
-function yahoo(symbol) {
-  if (!yahooCache.has(symbol)) {
-    yahooCache.set(symbol, L.withRetry(async (k) => {
-      if (FAIL.has(symbol)) throw new Error('symulowana awaria');
-      const host = k % 2 === 0 ? 'query1' : 'query2'; // zamiennie query1/query2
-      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?period1=${PERIOD1}&period2=${PERIOD2}&interval=1d&includeAdjustedClose=true`;
-      return L.parseYahooChart(await getJSON(url));
-    }));
-  }
-  return yahooCache.get(symbol);
+const PERIOD1 = PERIOD2 - KEEP_DAYS * 86400;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const GAP_MS = Number(process.env.PANEL_GAP_MS || 1200); // odstęp między zapytaniami do jednego serwisu
+
+function normalize(parsed) { // przytnij do okna i ujednolić: a = c (bez korekty o dywidendy)
+  const cut = new Date((PERIOD1) * 1000).toISOString().slice(0, 10);
+  const series = parsed.series.filter((p) => p.d >= cut).map((p) => ({ d: p.d, c: p.c, a: p.c }));
+  if (!series.length) throw new Error('pusta seria po przycięciu');
+  return { ...parsed, series };
 }
+
+async function yahooSpark(symbols) { // -> Map(symbol -> parsed)
+  const out = new Map();
+  for (let i = 0; i < symbols.length; i += 20) {
+    const batch = symbols.slice(i, i + 20).filter((s) => !FAIL.has(s));
+    if (!batch.length) continue;
+    try {
+      const j = await L.withRetry(async (k) => {
+        const host = k % 2 === 0 ? 'query1' : 'query2';
+        return getJSON(`https://${host}.finance.yahoo.com/v7/finance/spark?symbols=${batch.map(encodeURIComponent).join(',')}&range=5y&interval=1d`);
+      }, { baseMs: 2500 });
+      for (const r of j?.spark?.result || []) {
+        try { out.set(r.symbol, normalize(L.parseYahooChart({ chart: { result: r.response } }))); } catch { /* pojedynczy symbol bez danych */ }
+      }
+    } catch (e) { console.log(`  [spark] partia ${i / 20 + 1} nieudana: ${e.message}`); }
+    await sleep(GAP_MS);
+  }
+  return out;
+}
+
+let crumb = null, cookie = '';
+async function yahooSession() { // ciasteczko + crumb (bywa wymagane z adresów chmurowych)
+  try {
+    const r = await fetch('https://fc.yahoo.com/', { headers: { 'User-Agent': UA }, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    cookie = (r.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
+    const c = await fetch('https://query2.finance.yahoo.com/v1/test/getcrumb', { headers: { 'User-Agent': UA, Cookie: cookie }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (c.ok) crumb = (await c.text()).trim();
+  } catch { /* bez crumba też próbujemy */ }
+}
+async function yahooChart(symbol) {
+  if (FAIL.has(symbol)) throw new Error('symulowana awaria');
+  return L.withRetry(async (k) => {
+    const host = k % 2 === 0 ? 'query2' : 'query1';
+    const q = crumb ? '&crumb=' + encodeURIComponent(crumb) : '';
+    return normalize(L.parseYahooChart(await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5y&interval=1d${q}`, cookie ? { Cookie: cookie } : {})));
+  }, { baseMs: 3000 });
+}
+
+async function nasdaq(alt) {
+  const from = new Date(PERIOD1 * 1000).toISOString().slice(0, 10), to = new Date().toISOString().slice(0, 10);
+  const j = await L.withRetry(() => getJSON(`https://api.nasdaq.com/api/quote/${encodeURIComponent(alt.symbol)}/historical?assetclass=${alt.assetclass || 'stocks'}&fromdate=${from}&todate=${to}&limit=9999`,
+    { Accept: 'application/json, text/plain, */*', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/' }), { tries: 2 });
+  return { currency: 'USD', series: L.parseNasdaqRows(j?.data?.tradesTable?.rows) };
+}
+async function justetf(alt) {
+  const cur = alt.currency === 'GBp' ? 'GBP' : alt.currency;
+  const from = new Date(PERIOD1 * 1000).toISOString().slice(0, 10), to = new Date().toISOString().slice(0, 10);
+  const j = await L.withRetry(() => getJSON(`https://www.justetf.com/api/etfs/${alt.isin}/performance-chart?locale=en&currency=${cur}&valuesType=MARKET_VALUE&reduceData=false&includeDividends=false&features=DIVIDENDS&dateFrom=${from}&dateTo=${to}`));
+  return { currency: alt.currency, series: L.parseJustEtf(j?.series, alt.currency === 'GBp' ? 100 : 1) };
+}
+async function coingeckoChart(alt) { // darmowe API: maks. 365 dni
+  const j = await L.withRetry(() => getJSON(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(alt.id)}/market_chart?vs_currency=usd&days=365&interval=daily`), { baseMs: 4000 });
+  return { currency: 'USD', series: L.parseCoinGecko(j?.prices) };
+}
+const ALT = { nasdaq, justetf, coingecko: coingeckoChart };
+// bezpiecznik: dostawca, który zawiódł 2 razy z rzędu, jest pomijany do końca przebiegu
+const strikes = new Map();
+const tripped = (p) => (strikes.get(p) || 0) >= 2;
+const ALT_LABEL = { nasdaq: 'Nasdaq.com', justetf: 'justETF', coingecko: 'CoinGecko' };
 
 async function coingeckoPrice(id) {
   return L.withRetry(async () => {
@@ -103,30 +163,62 @@ const active = keys.filter((k) => FEEDS[k].provider !== 'none');
 const results = {}; // klucz -> {item, bt, fresh}
 const failed = [];
 
-await L.mapLimit(active, CONCURRENCY, async (key) => {
-  const f = FEEDS[key];
-  try {
-    if (f.provider !== 'yahoo') throw new Error('nieobsługiwany dostawca ' + f.provider);
-    const parsed = await yahoo(f.symbol);
-    results[key] = { ...L.buildItem(f, parsed, 'Yahoo Finance ' + f.symbol), fresh: true };
-  } catch (e) {
-    // zapas: CoinGecko (tylko ostatnia cena) dla kryptowalut
-    if (f.fallback?.provider === 'coingecko') {
-      try {
-        const cg = await coingeckoPrice(f.fallback.id);
-        const old = prevItem(key);
-        const item = old ? { ...old } : { currency: f.currency, perf: null, monthly: [], daily: [], quant: null, backtest: null, kind: 'price', perf_unit: '%' };
-        Object.assign(item, { price: L.rp(cg.v), date: cg.d, src: 'CoinGecko ' + f.fallback.id + ' (tylko cena; wskaźniki z poprzedniego przebiegu)', stale: false, partial: true });
-        results[key] = { item, bt: null, fresh: true, note: 'zapas CoinGecko: ' + e.message };
-        return;
-      } catch (e2) { e.message += '; zapas CoinGecko: ' + e2.message; /* dalej ścieżka „stale” */ }
-    }
-    failed.push(key);
-    const old = prevItem(key);
-    if (old) results[key] = { item: { ...old, stale: true }, bt: null, fresh: false, note: e.message };
-    else results[key] = { item: null, bt: null, fresh: false, note: e.message };
+// etap 1: Yahoo spark dla wszystkich symboli naraz (partiami po 20)
+const ySyms = [...new Set(active.filter((k) => FEEDS[k].provider === 'yahoo').map((k) => FEEDS[k].symbol))];
+const got = await yahooSpark(ySyms);
+const viaSpark = got.size;
+// etap 2: brakujące symbole — Yahoo chart v8 po kolei, z odstępem
+const missing = ySyms.filter((s) => !got.has(s));
+const errs = new Map();
+if (missing.length) {
+  await yahooSession();
+  let streak = 0; // bezpiecznik: po 3 kolejnych awariach (np. 429) nie męczymy dalej Yahoo
+  for (const s of missing) {
+    if (streak >= 3) { errs.set(s, 'pominięty (Yahoo chart: 3 awarie z rzędu)'); continue; }
+    try { got.set(s, await yahooChart(s)); streak = 0; } catch (e) { errs.set(s, e.message); if (!FAIL.has(s)) streak++; }
+    await sleep(GAP_MS);
   }
-});
+}
+const srcOf = new Map([...got.keys()].map((s) => [s, missing.includes(s) ? 'Yahoo Finance (chart) ' + s : 'Yahoo Finance ' + s]));
+// etap 3: zapasowe źródła dla pozycji, których Yahoo nie dało; potem ścieżka „stale”
+for (const key of active) {
+  const f = FEEDS[key];
+  if (got.has(f.symbol)) {
+    results[key] = { ...L.buildItem(f, got.get(f.symbol), srcOf.get(f.symbol)), fresh: true };
+    continue;
+  }
+  let note = 'Yahoo: ' + (errs.get(f.symbol) || (FAIL.has(f.symbol) ? 'symulowana awaria' : 'brak w odpowiedzi'));
+  let done = false;
+  for (const alt of f.alt || []) {
+    try {
+      if (tripped(alt.provider)) throw new Error('pominięty (bezpiecznik po 2 awariach)');
+      let p;
+      try {
+        if (FAIL.has(alt.provider)) throw new Error('symulowana awaria');
+        p = normalize(await ALT[alt.provider](alt));
+        strikes.set(alt.provider, 0);
+      } catch (e) { strikes.set(alt.provider, (strikes.get(alt.provider) || 0) + 1); throw e; }
+      results[key] = { ...L.buildItem(f, p, ALT_LABEL[alt.provider] + ' ' + (alt.symbol || alt.isin || alt.id)), fresh: true, note };
+      done = true; break;
+    } catch (e) { note += `; ${alt.provider}: ${e.message}`; }
+    finally { if (!tripped(alt.provider)) await sleep(alt.provider === 'coingecko' ? 2500 : GAP_MS); }
+  }
+  if (done) continue;
+  // ostatnia deska: sama cena z CoinGecko (krypto), reszta wskaźników z poprzedniego przebiegu
+  if (f.fallback?.provider === 'coingecko') {
+    try {
+      const cg = await coingeckoPrice(f.fallback.id);
+      const old = prevItem(key);
+      const item = old ? { ...old } : { currency: f.currency, perf: null, monthly: [], daily: [], quant: null, backtest: null, kind: 'price', perf_unit: '%' };
+      Object.assign(item, { price: L.rp(cg.v), date: cg.d, src: 'CoinGecko ' + f.fallback.id + ' (tylko cena; wskaźniki z poprzedniego przebiegu)', stale: false, partial: true });
+      results[key] = { item, bt: null, fresh: true, note };
+      continue;
+    } catch (e2) { note += '; CoinGecko cena: ' + e2.message; }
+  }
+  failed.push(key);
+  const old = prevItem(key);
+  results[key] = old ? { item: { ...old, stale: true }, bt: null, fresh: false, note } : { item: null, bt: null, fresh: false, note };
+}
 
 const okCount = Object.values(results).filter((r) => r.fresh).length;
 
@@ -187,6 +279,7 @@ for (const [c, s] of Object.entries(classes)) {
   console.log(`  ${pad(c, 11)} ${pad(s.quant, 6)} | ${s.buy}/${s.hold}/${s.sell} | n=${b.n} kupno ${b.hit_buy ?? '—'}% (n=${b.n_buy}, śr. ${b.avg_fwd_buy ?? '—'}%) vs bazowo ${b.up_all ?? '—'}% (śr. ${b.avg_fwd_all ?? '—'}%); sprzedaż ${b.hit_sell ?? '—'}% (n=${b.n_sell}, śr. ${b.avg_fwd_sell ?? '—'}%)`);
 }
 console.log(`USD/PLN ${USDPLN?.v ?? '—'} (${USDPLN?.src ?? '—'}), EUR/PLN ${EURPLN?.v ?? '—'}, złoto NBP ${gold?.v ?? '—'} PLN/g, Fear&Greed ${fng?.v ?? '—'} ${fng?.label ?? ''}`);
+console.log(`Źródła: Yahoo spark ${viaSpark}/${ySyms.length} symboli, Yahoo chart ${missing.length - errs.size}/${missing.length}, zapasowe ${Object.values(results).filter((r) => r.fresh && r.item && /^(Nasdaq|justETF|CoinGecko)/.test(r.item.src)).length} pozycji`);
 console.log(`Czas: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 // ---------- reguła 60% i zapis ----------

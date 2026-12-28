@@ -6,8 +6,9 @@ export const BUY_TH = 0.35;   // próg sygnału „kupuj”
 export const SELL_TH = -0.35; // próg sygnału „sprzedaj”
 
 export const METHOD_PL =
-  'Sygnał z notowań (skala od −2 do +2), liczony z cen skorygowanych o dywidendy (adjclose z Yahoo); ' +
-  'zmiany % w polu perf liczone są z cen zamknięcia bez korekty (jak w migawce i u brokera). ' +
+  'Sygnał z notowań (skala od −2 do +2), liczony z dziennych cen zamknięcia BEZ korekty o dywidendy ' +
+  '(wsadowe API Yahoo nie podaje adjclose; ta sama zasada dla źródeł zapasowych) — w dniu odcięcia dywidendy ' +
+  'spółki i fundusze dystrybucyjne mają sztuczny spadek ceny; zmiany % w polu perf także z cen zamknięcia (jak w migawce i u brokera). ' +
   '(1) trend: odległość ceny od średniej 200-sesyjnej (SMA200), podzielona przez 10% i przycięta do ±1,0 ' +
   '(cena 10% lub więcej nad SMA200 = +1,0, 10% lub więcej pod = −1,0); ' +
   '(2) układ średnich: SMA50 powyżej SMA200 = +0,5, poniżej = −0,5; ' +
@@ -63,6 +64,52 @@ export function parseYahooChart(json) {
   const series = [...byDate.values()].sort((x, y) => (x.d < y.d ? -1 : 1));
   if (!series.length) throw new Error('Yahoo: pusta seria');
   return { currency: res.meta?.currency || null, series, meta: res.meta || {} };
+}
+
+// ---------- parsery źródeł zapasowych ----------
+// Nasdaq.com: wiersze {date: "MM/DD/RRRR", close: "$123.45"}, od najnowszych
+export function parseNasdaqRows(rows) {
+  if (!Array.isArray(rows)) throw new Error('Nasdaq: brak wierszy');
+  const out = [];
+  for (const r of rows) {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(r?.date || '');
+    const c = Number(String(r?.close ?? '').replace(/[$,]/g, ''));
+    if (!m || !Number.isFinite(c) || c <= 0) continue;
+    out.push({ d: `${m[3]}-${m[1]}-${m[2]}`, c, a: c });
+  }
+  return dedupeSort(out);
+}
+// justETF: seria kalendarzowa {date, value:{raw}} — weekendy usuwane (wartość powielona z piątku)
+export function parseJustEtf(series, mult = 1) {
+  if (!Array.isArray(series)) throw new Error('justETF: brak serii');
+  const out = [];
+  for (const p of series) {
+    const c = Number(p?.value?.raw) * mult;
+    if (!p?.date || !Number.isFinite(c) || c <= 0) continue;
+    const wd = new Date(p.date + 'T00:00:00Z').getUTCDay();
+    if (wd === 0 || wd === 6) continue;
+    out.push({ d: p.date, c, a: c });
+  }
+  return dedupeSort(out);
+}
+// CoinGecko market_chart: [[ms, cena], …]; punkt o 00:00 UTC dnia D to zamknięcie dnia D−1 (jak świeca dzienna UTC),
+// ostatni punkt to cena bieżąca (dzień bieżący)
+export function parseCoinGecko(prices) {
+  if (!Array.isArray(prices) || !prices.length) throw new Error('CoinGecko: brak cen');
+  const out = [];
+  prices.forEach(([ms, c], i) => {
+    if (!Number.isFinite(c) || c <= 0) return;
+    const t = new Date(ms);
+    const midnight = t.getUTCHours() === 0 && t.getUTCMinutes() === 0 && i !== prices.length - 1;
+    const d = midnight ? addDays(t.toISOString().slice(0, 10), -1) : t.toISOString().slice(0, 10);
+    out.push({ d, c, a: c });
+  });
+  return dedupeSort(out);
+}
+function dedupeSort(arr) {
+  const m = new Map();
+  for (const p of arr) m.set(p.d, p);
+  return [...m.values()].sort((x, y) => (x.d < y.d ? -1 : 1));
 }
 
 // ---------- wyszukiwanie ----------

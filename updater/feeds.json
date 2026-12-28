@@ -53,7 +53,14 @@
    "feed": 132.325,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "IE00B4L5Y983",
+    "currency": "EUR"
+   }
+  ]
  },
  "etf:ETFBS80TR": {
   "provider": "yahoo",
@@ -81,7 +88,14 @@
    "feed": 44.179,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "IE00BKM4GZ66",
+    "currency": "EUR"
+   }
+  ]
  },
  "etf:ETFPZUW140TBSP": {
   "provider": "yahoo",
@@ -151,7 +165,14 @@
    "feed": 108.02,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "DE000A0S9GB0",
+    "currency": "EUR"
+   }
+  ]
  },
  "etf:ETFBCASH": {
   "provider": "yahoo",
@@ -179,7 +200,14 @@
    "feed": 154.16,
    "diff_pct": 0,
    "history_from": "2026-11-19"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "ANT",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:nvda": {
   "provider": "yahoo",
@@ -193,7 +221,14 @@
    "feed": 141.85,
    "diff_pct": 0.01,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "NVDA",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:spcx": {
   "provider": "yahoo",
@@ -207,7 +242,14 @@
    "feed": 154.47,
    "diff_pct": 0.04,
    "history_from": "2026-06-12"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "SPCX",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:avgo": {
   "provider": "yahoo",
@@ -221,7 +263,14 @@
    "feed": 404.12,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "AVGO",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:mu": {
   "provider": "yahoo",
@@ -235,7 +284,14 @@
    "feed": 746.26,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "MU",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:ale-wa": {
   "provider": "yahoo",
@@ -263,7 +319,14 @@
    "feed": 206.82,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "PLTR",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:meta": {
   "provider": "yahoo",
@@ -277,7 +340,14 @@
    "feed": 729.11,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "META",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:amd": {
   "provider": "yahoo",
@@ -291,7 +361,14 @@
    "feed": 484.13,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "AMD",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "stocks:lpp-wa": {
   "provider": "yahoo",
@@ -347,7 +424,14 @@
    "feed": 290.16,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "GOOGL",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:AMZN": {
   "provider": "yahoo",
@@ -361,7 +445,14 @@
    "feed": 274.04,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "AMZN",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:CRM": {
   "provider": "yahoo",
@@ -375,7 +466,14 @@
    "feed": 156.03,
    "diff_pct": 0.01,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "CRM",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:UNH": {
   "provider": "yahoo",
@@ -389,7 +487,14 @@
    "feed": 355.21,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "UNH",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:TSM": {
   "provider": "yahoo",
@@ -403,7 +508,14 @@
    "feed": 348.03,
    "diff_pct": -0.01,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "TSM",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:ADBE": {
   "provider": "yahoo",
@@ -417,7 +529,14 @@
    "feed": 207.25,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "ADBE",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:NVO": {
   "provider": "yahoo",
@@ -431,7 +550,14 @@
    "feed": 40.55,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "NVO",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:PYPL": {
   "provider": "yahoo",
@@ -445,7 +571,14 @@
    "feed": 56.81,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "PYPL",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "watch:MELI": {
   "provider": "yahoo",
@@ -459,7 +592,14 @@
    "feed": 1515.59,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "MELI",
+    "assetclass": "stocks"
+   }
+  ]
  },
  "bonds:EDO": {
   "provider": "none",
@@ -539,7 +679,14 @@
    "feed": 23.455,
    "diff_pct": 0.02,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "IE00BG47KH54",
+    "currency": "EUR"
+   }
+  ]
  },
  "bonds:IDTL": {
   "provider": "yahoo",
@@ -622,7 +769,14 @@
    "feed": 5519,
    "diff_pct": 0,
    "history_from": "2024-12-24"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "IE00B4ND3602",
+    "currency": "GBp"
+   }
+  ]
  },
  "metals:PHYSICAL": {
   "provider": "none",
@@ -794,7 +948,14 @@
    "feed": 1954,
    "diff_pct": 0,
    "history_from": "2024-12-24"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "IE00B1FZS350",
+    "currency": "GBp"
+   }
+  ]
  },
  "realestate:vnq": {
   "provider": "yahoo",
@@ -808,7 +969,14 @@
    "feed": 98.08,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "VNQ",
+    "assetclass": "etf"
+   }
+  ]
  },
  "movables:TRADING_CARDS": {
   "provider": "none",
@@ -886,7 +1054,13 @@
    "feed": 48655.4219,
    "diff_pct": 0.03,
    "history_from": "2024-12-28"
-  }
+  },
+  "alt": [
+   {
+    "provider": "coingecko",
+    "id": "bitcoin"
+   }
+  ]
  },
  "crypto:ETH": {
   "provider": "yahoo",
@@ -904,7 +1078,13 @@
    "feed": 1558.23,
    "diff_pct": 0.2,
    "history_from": "2024-12-28"
-  }
+  },
+  "alt": [
+   {
+    "provider": "coingecko",
+    "id": "ethereum"
+   }
+  ]
  },
  "crypto:XRP": {
   "provider": "yahoo",
@@ -922,7 +1102,13 @@
    "feed": 0.7665,
    "diff_pct": 0.25,
    "history_from": "2024-12-28"
-  }
+  },
+  "alt": [
+   {
+    "provider": "coingecko",
+    "id": "ripple"
+   }
+  ]
  },
  "crypto:SOL": {
   "provider": "yahoo",
@@ -940,7 +1126,13 @@
    "feed": 59.31,
    "diff_pct": 0.05,
    "history_from": "2024-12-28"
-  }
+  },
+  "alt": [
+   {
+    "provider": "coingecko",
+    "id": "solana"
+   }
+  ]
  },
  "crypto:BNB": {
   "provider": "yahoo",
@@ -958,7 +1150,13 @@
    "feed": 460.34,
    "diff_pct": 0.11,
    "history_from": "2024-12-28"
-  }
+  },
+  "alt": [
+   {
+    "provider": "coingecko",
+    "id": "binancecoin"
+   }
+  ]
  },
  "crypto:IBIT": {
   "provider": "yahoo",
@@ -972,7 +1170,14 @@
    "feed": 27.52,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "IBIT",
+    "assetclass": "etf"
+   }
+  ]
  },
  "crypto:ETHA": {
   "provider": "yahoo",
@@ -986,7 +1191,14 @@
    "feed": 35.14,
    "diff_pct": 0,
    "history_from": "2024-12-30"
-  }
+  },
+  "alt": [
+   {
+    "provider": "nasdaq",
+    "symbol": "ETHA",
+    "assetclass": "etf"
+   }
+  ]
  },
  "crypto:IB1T": {
   "provider": "yahoo",
@@ -1000,7 +1212,14 @@
    "feed": 4.5216,
    "diff_pct": -0.18,
    "history_from": "2025-03-24"
-  }
+  },
+  "alt": [
+   {
+    "provider": "justetf",
+    "isin": "XS2940466316",
+    "currency": "EUR"
+   }
+  ]
  },
  "crypto:ETHW": {
   "provider": "yahoo",
