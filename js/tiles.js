@@ -175,9 +175,12 @@
     return el('div', { class: 'gauge', 'data-testid': 'gauge-' + r.id }, [
       el('div', { class: 'g-name' }, [el('i', { style: 'background:' + (r.color || '#94A3B8') }), r.label]), s,
       el('div', { class: 'g-val' }, [sigBadge(r.signal, r.signalPl), el('span', { class: 'g-score', text: isNull(r.score) ? 'brak wyniku' : (r.score > 0 ? '+' : r.score < 0 ? '−' : '') + fmtNum(Math.abs(r.score), 2) })]),
-      r.edge ? el('div', { class: 'g-meta', text: 'Wynik na granicy progu ±0,35' }) : null,
-      el('div', { class: 'g-parts' }, [el('span', {}, [el('i', { style: 'background:' + INK.text }), 'opinie']), el('span', {}, [el('i', { style: 'background:' + INK.violet }), 'notowania ' + (isNull(r.q) ? 'brak' : (r.q > 0 ? '+' : r.q < 0 ? '−' : '') + fmtNum(Math.abs(r.q), 2))])]),
-      el('div', { class: 'g-meta', text: 'Źródła: ' + r.n + ' (cel: 30)' + (r.analysts ? ' + ' + r.analysts + ' analityków' : '') + ' · pewność ' + (isNull(r.confidence) ? '—' : r.confidence + '%') })
+      el('div', { class: 'g-parts' }, [
+        el('span', {}, [el('i', { style: 'background:' + INK.text }), 'opinie ', el('b', { text: isNull(r.score) ? 'brak' : (r.score > 0 ? '+' : r.score < 0 ? '−' : '') + fmtNum(Math.abs(r.score), 2) })]),
+        el('span', {}, [el('i', { style: 'background:' + INK.violet }), 'notowania ', el('b', { text: isNull(r.q) ? 'brak' : (r.q > 0 ? '+' : r.q < 0 ? '−' : '') + fmtNum(Math.abs(r.q), 2) })])]),
+      el('div', { class: 'g-meta', text: 'Źródła: ' + r.n + ' (cel: 30)' + (r.analysts ? ' + ' + r.analysts + ' analityków' : '') }),
+      el('div', { class: 'g-meta', text: 'Pewność ' + (isNull(r.confidence) ? '—' : r.confidence + '%') }),
+      r.edge ? el('div', { class: 'g-meta edge', text: 'Wynik na granicy progu ±0,35' }) : null
     ]);
   }
 

@@ -352,3 +352,7 @@ body.unlocked .tab .lock { background: var(--buy); }
 .pulse-card .tri b { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
 .pulse-card .tri b.pos { color: var(--buy); } .pulse-card .tri b.neg { color: var(--sell); }
 .pulse-card .big { font-size: 22px; }
+
+.gauge .g-parts { display: grid; justify-content: center; gap: 2px; margin-top: 6px; }
+.gauge .g-parts span { display: flex; align-items: center; justify-content: flex-start; gap: 2px; white-space: nowrap; }
+.gauge .g-meta.edge { color: var(--amber); }
