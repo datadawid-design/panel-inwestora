@@ -106,6 +106,86 @@ export function parseCoinGecko(prices) {
   });
   return dedupeSort(out);
 }
+// CNBC charts/1Y.json: priceBars [{tradeTime: "RRRRMMDDhhmmss", close: "123.45"}]
+export function parseCnbcBars(bars) {
+  if (!Array.isArray(bars) || !bars.length) throw new Error('CNBC: brak świec');
+  const out = [];
+  for (const b of bars) {
+    const t = String(b?.tradeTime || ''), c = Number(b?.close);
+    if (!/^\d{8}/.test(t) || !Number.isFinite(c) || c <= 0) continue;
+    out.push({ d: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}`, c, a: c });
+  }
+  return dedupeSort(out);
+}
+// liczba z formatu CNBC/BiznesRadar: "1,364.90", "5.026%", "32 340,00"
+export function num(x) {
+  if (x == null) return NaN;
+  let s = String(x).replace(/[%$\s\u00a0]/g, '');
+  if (/,\d{1,2}$/.test(s) && !/\.\d+,/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
+  return Number(s);
+}
+// BiznesRadar: tabela notowań historycznych (Data | Otwarcie | Max | Min | Zamknięcie | …), daty DD.MM.RRRR
+export function parseBiznesRadarTable(html) {
+  const i = html.indexOf('qTableFull');
+  if (i < 0) throw new Error('BiznesRadar: brak tabeli');
+  const t = html.slice(i, html.indexOf('</table>', i));
+  const out = [];
+  for (const row of t.split(/<tr[^>]*>/).slice(1)) {
+    const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(cells[0] || '');
+    const c = num(cells[4]);
+    if (!m || !Number.isFinite(c) || c <= 0) continue;
+    out.push({ d: `${m[3]}-${m[2]}-${m[1]}`, c, a: c });
+  }
+  if (!out.length) throw new Error('BiznesRadar: pusta tabela');
+  return dedupeSort(out);
+}
+// BiznesRadar: bieżący kurs z profilu (itemprop=price + <time datetime>)
+export function parseBiznesRadarQuote(html) {
+  const p = /itemprop="price"[^>]*content="([\d.]+)"/.exec(html);
+  const t = /<time[^>]*datetime="(\d{4}-\d{2}-\d{2})T/.exec(html);
+  if (!p || !t) throw new Error('BiznesRadar: brak kursu');
+  return { d: t[1], c: Number(p[1]) };
+}
+
+// Kraken OHLC (interval=1440): [czas otwarcia (s, 00:00 UTC), open, high, low, close, …]; data = dzień UTC świecy (jak Yahoo BTC-USD)
+export function parseKraken(j) {
+  if (j?.error?.length) throw new Error('Kraken: ' + j.error.join(', '));
+  const k = Object.keys(j?.result || {}).find((x) => x !== 'last');
+  const rows = k ? j.result[k] : [];
+  const out = rows.map((r) => ({ d: new Date(r[0] * 1000).toISOString().slice(0, 10), c: Number(r[4]) })).filter((p) => Number.isFinite(p.c) && p.c > 0).map((p) => ({ ...p, a: p.c }));
+  if (!out.length) throw new Error('Kraken: brak świec');
+  return dedupeSort(out);
+}
+
+// ---------- magazyn historii (data/history.json) ----------
+// primary = true (Yahoo): seria zastępuje zapis w całości (pełna, spójna historia z jednego źródła);
+// źródła zapasowe odświeżają tylko ostatni zapisany dzień i dopisują nowsze — nie przepisują starszej historii (np. inne rolowanie kontraktów).
+// Kontrola: na wspólnych datach mediana |różnicy| musi być < maxDiffPct, inaczej źródło jest odrzucane.
+export function mergeHistory(stored, incoming, { primary = false, maxDiffPct = 3, keepFrom = null } = {}) {
+  const st = Array.isArray(stored) ? stored : [];
+  const inc = Array.isArray(incoming) ? incoming : [];
+  if (!inc.length) throw new Error('pusta seria');
+  const map = new Map(st.map((p) => [p.d, p.c]));
+  const diffs = [];
+  for (const p of inc) { const v = map.get(p.d); if (v != null) diffs.push(Math.abs(p.c / v - 1) * 100); }
+  const med = median(diffs);
+  if (med != null && diffs.length >= 3 && med > maxDiffPct) throw new Error(`niezgodne z zapisaną historią (mediana różnicy ${med.toFixed(1)}%)`);
+  let out;
+  if (primary || !st.length) out = inc.map((p) => ({ d: p.d, c: p.c, a: p.c }));
+  else {
+    const last = st[st.length - 1].d;
+    // ostatni zapisany dzień też jest odświeżany (mógł być kursem z trwającej sesji)
+    const fresh = inc.filter((p) => p.d >= last);
+    const base = fresh.length && fresh[0].d === last ? st.slice(0, -1) : st;
+    out = base.map((p) => ({ d: p.d, c: p.c, a: p.c })).concat(fresh.map((p) => ({ d: p.d, c: p.c, a: p.c })));
+  }
+  if (keepFrom) out = out.filter((p) => p.d >= keepFrom);
+  return { series: out, added: out.length - st.filter((p) => !keepFrom || p.d >= keepFrom).length, overlap: diffs.length, med_diff_pct: med == null ? null : r3(med) };
+}
+export const packHistory = (series) => series.map((p) => [p.d, rp(p.c)]);
+export const unpackHistory = (arr) => (Array.isArray(arr) ? arr.map(([d, c]) => ({ d, c, a: c })) : []);
+
 function dedupeSort(arr) {
   const m = new Map();
   for (const p of arr) m.set(p.d, p);

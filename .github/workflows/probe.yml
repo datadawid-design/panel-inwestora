@@ -12,6 +12,6 @@ jobs:
       - name: Przebieg zwykły (bez zapisu)
         run: PANEL_DRY_RUN=1 node updater/update.mjs || true
       - name: Wymuszona awaria Yahoo — test źródeł zapasowych (bez zapisu)
-        run: |
-          S=$(node -e "const f=require('./updater/feeds.json');console.log([...new Set(Object.values(f).filter(x=>x.provider==='yahoo').map(x=>x.symbol))].join(','))")
-          PANEL_DRY_RUN=1 PANEL_FAIL_SYMBOLS="$S" node updater/update.mjs || true
+        run: PANEL_DRY_RUN=1 PANEL_FAIL_SYMBOLS=yahoo node updater/update.mjs || true
+      - name: Wymuszona awaria Yahoo i Nasdaq (bez zapisu)
+        run: PANEL_DRY_RUN=1 PANEL_FAIL_SYMBOLS=yahoo,nasdaq node updater/update.mjs || true

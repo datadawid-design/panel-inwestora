@@ -202,3 +202,36 @@ test('parsery zapasowe: Nasdaq, justETF (bez weekendów), CoinGecko (przesunięc
   assert.deepEqual(g.map((p) => [p.d, p.c]), [['2026-12-26', 100], ['2026-12-27', 101], ['2026-12-28', 102]]);
   assert.throws(() => L.parseNasdaqRows(null));
 });
+
+test('parsery CNBC, BiznesRadar, Kraken i liczby', () => {
+  const c = L.parseCnbcBars([{ tradeTime: '20261223000000', close: '131.24' }, { tradeTime: '20261222000000', close: '130.5' }, { tradeTime: 'x', close: '1' }]);
+  assert.deepEqual(c.map((p) => [p.d, p.c]), [['2026-12-22', 130.5], ['2026-12-23', 131.24]]);
+  assert.throws(() => L.parseCnbcBars([]));
+  assert.equal(L.num('1,364.90'), 1364.9);
+  assert.equal(L.num('5.026%'), 5.026);
+  assert.equal(L.num('32 340,00'), 32340);
+  const html = '<table class="qTableFull"><tr><th>Data</th></tr><tr><td>23.12.2026</td><td>300</td><td>310</td><td>299</td><td>306,90</td><td>1</td></tr>'
+    + '<tr><td>22.12.2026</td><td>1</td><td>1</td><td>1</td><td>301.5</td></tr></table>';
+  assert.deepEqual(L.parseBiznesRadarTable(html).map((p) => [p.d, p.c]), [['2026-12-22', 301.5], ['2026-12-23', 306.9]]);
+  assert.throws(() => L.parseBiznesRadarTable('<html></html>'));
+  assert.deepEqual(L.parseBiznesRadarQuote('<span itemprop="price" content="306.9"></span><time datetime="2026-12-28T17:04:53+0100">'), { d: '2026-12-28', c: 306.9 });
+  const k = L.parseKraken({ error: [], result: { XXBTZUSD: [[Date.UTC(2026, 11, 27) / 1000, '1', '1', '1', '49244.1'], [Date.UTC(2026, 11, 28) / 1000, '1', '1', '1', '48546.4']], last: 1 } });
+  assert.deepEqual(k.map((p) => [p.d, p.c]), [['2026-12-27', 49244.1], ['2026-12-28', 48546.4]]);
+  assert.throws(() => L.parseKraken({ error: ['EQuery:Unknown asset pair'] }));
+});
+
+test('magazyn historii: zapasowe źródło tylko dopisuje nowe dni i jest odrzucane przy niezgodności', () => {
+  const st = [['2026-12-21', 100], ['2026-12-22', 101], ['2026-12-23', 102]].map(([d, c]) => ({ d, c, a: c }));
+  const inc = [['2026-12-21', 100.2], ['2026-12-22', 101.1], ['2026-12-23', 102.3], ['2026-12-28', 105]].map(([d, c]) => ({ d, c, a: c }));
+  const m = L.mergeHistory(st, inc);
+  assert.deepEqual(m.series.map((p) => [p.d, p.c]), [['2026-12-21', 100], ['2026-12-22', 101], ['2026-12-23', 102.3], ['2026-12-28', 105]]);
+  assert.equal(m.added, 1);
+  assert.equal(m.overlap, 3);
+  // źródło główne zastępuje całość
+  assert.equal(L.mergeHistory(st, inc, { primary: true }).series[0].c, 100.2);
+  // zła jednostka (np. GBP zamiast GBp) → odrzucenie
+  assert.throws(() => L.mergeHistory(st, inc.map((p) => ({ ...p, c: p.c / 100 }))), /niezgodne/);
+  // obcięcie okna
+  assert.equal(L.mergeHistory(st, inc, { keepFrom: '2026-12-22' }).series.length, 3);
+  assert.deepEqual(L.unpackHistory(L.packHistory(st)).map((p) => p.c), [100, 101, 102]);
+});

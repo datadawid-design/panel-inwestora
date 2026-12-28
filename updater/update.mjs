@@ -2,7 +2,7 @@
 // update.mjs — dzienna aktualizacja notowań „Panelu Inwestora”.
 // Node 20+, bez zależności. Uruchomienie z korzenia repozytorium:  node updater/update.mjs
 // Zmienne środowiskowe (opcjonalne, do testów):
-//   PANEL_FAIL_SYMBOLS="GC=F,NVDA"  — symulacja awarii podanych symboli
+//   PANEL_FAIL_SYMBOLS="GC=F,NVDA"  — symulacja awarii podanych symboli lub całych dostawców (np. "yahoo,nasdaq")
 //   PANEL_DRY_RUN=1                 — policz wszystko, ale nie zapisuj plików
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +50,7 @@ function normalize(parsed) { // przytnij do okna i ujednolić: a = c (bez korekt
 async function yahooSpark(symbols) { // -> Map(symbol -> parsed)
   const out = new Map();
   for (let i = 0; i < symbols.length; i += 20) {
-    const batch = symbols.slice(i, i + 20).filter((s) => !FAIL.has(s));
+    const batch = symbols.slice(i, i + 20).filter((s) => !FAIL.has(s) && !FAIL.has('yahoo'));
     if (!batch.length) continue;
     try {
       const j = await L.withRetry(async (k) => {
@@ -76,7 +76,7 @@ async function yahooSession() { // ciasteczko + crumb (bywa wymagane z adresów 
   } catch { /* bez crumba też próbujemy */ }
 }
 async function yahooChart(symbol) {
-  if (FAIL.has(symbol)) throw new Error('symulowana awaria');
+  if (FAIL.has(symbol) || FAIL.has('yahoo')) throw new Error('symulowana awaria');
   return L.withRetry(async (k) => {
     const host = k % 2 === 0 ? 'query2' : 'query1';
     const q = crumb ? '&crumb=' + encodeURIComponent(crumb) : '';
@@ -100,11 +100,44 @@ async function coingeckoChart(alt) { // darmowe API: maks. 365 dni
   const j = await L.withRetry(() => getJSON(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(alt.id)}/market_chart?vs_currency=usd&days=365&interval=daily`), { baseMs: 4000 });
   return { currency: 'USD', series: L.parseCoinGecko(j?.prices) };
 }
-const ALT = { nasdaq, justetf, coingecko: coingeckoChart };
+async function getText(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'pl-PL,pl;q=0.9' }, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: 'follow' });
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${new URL(url).host}`);
+  return r.text();
+}
+// CNBC: ok. 2 lata świec dziennych (charts/1Y.json) + bieżący kurs (restQuote) — historia bywa opóźniona o 1–2 sesje
+async function cnbc(alt) {
+  const j = await L.withRetry(() => getJSON(`https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(alt.symbol)}`), { tries: 2 });
+  const series = L.parseCnbcBars(j?.barData?.priceBars);
+  try {
+    await sleep(400);
+    const q = await getJSON(`https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(alt.symbol)}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json`);
+    const fq = q?.FormattedQuoteResult?.FormattedQuote?.[0];
+    const v = L.num(fq?.last), d = String(fq?.last_time || '').slice(0, 10);
+    if (Number.isFinite(v) && v > 0 && /^\d{4}-\d{2}-\d{2}$/.test(d) && d > series[series.length - 1].d) series.push({ d, c: v, a: v });
+  } catch { /* sama historia wystarczy */ }
+  return { currency: alt.currency || null, series };
+}
+// BiznesRadar (GPW): pierwsza strona notowań historycznych (ok. 50 sesji) + bieżący kurs z profilu
+async function biznesradar(alt) {
+  const series = L.parseBiznesRadarTable(await getText(`https://www.biznesradar.pl/notowania-historyczne/${encodeURIComponent(alt.symbol)}`));
+  try {
+    await sleep(GAP_MS);
+    const q = L.parseBiznesRadarQuote(await getText(`https://www.biznesradar.pl/notowania/${encodeURIComponent(alt.symbol)}`));
+    if (q.d > series[series.length - 1].d) series.push({ d: q.d, c: q.c, a: q.c });
+  } catch { /* sama tabela wystarczy */ }
+  return { currency: 'PLN', series };
+}
+// Kraken: publiczne świece dzienne (ok. 720 dni) dla par krypto/USD
+async function kraken(alt) {
+  const j = await L.withRetry(() => getJSON(`https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(alt.pair)}&interval=1440`), { tries: 2 });
+  return { currency: 'USD', series: L.parseKraken(j) };
+}
+const ALT = { nasdaq, justetf, coingecko: coingeckoChart, cnbc, biznesradar, kraken };
 // bezpiecznik: dostawca, który zawiódł 2 razy z rzędu, jest pomijany do końca przebiegu
 const strikes = new Map();
 const tripped = (p) => (strikes.get(p) || 0) >= 2;
-const ALT_LABEL = { nasdaq: 'Nasdaq.com', justetf: 'justETF', coingecko: 'CoinGecko' };
+const ALT_LABEL = { nasdaq: 'Nasdaq.com', justetf: 'justETF', coingecko: 'CoinGecko', cnbc: 'CNBC', biznesradar: 'BiznesRadar', kraken: 'Kraken' };
 
 async function coingeckoPrice(id) {
   return L.withRetry(async () => {
@@ -163,47 +196,72 @@ const active = keys.filter((k) => FEEDS[k].provider !== 'none');
 const results = {}; // klucz -> {item, bt, fresh}
 const failed = [];
 
+// magazyn historii: pozwala źródłom zapasowym (które dają tylko ostatnie tygodnie) dopisywać nowe dni do pełnej historii
+const OUT_HIST = path.join(ROOT, 'data', 'history.json');
+const hist = readJSON(OUT_HIST, { schema: 1, series: {} });
+const KEEP_FROM = new Date(PERIOD1 * 1000).toISOString().slice(0, 10);
+
 // etap 1: Yahoo spark dla wszystkich symboli naraz (partiami po 20)
 const ySyms = [...new Set(active.filter((k) => FEEDS[k].provider === 'yahoo').map((k) => FEEDS[k].symbol))];
 const got = await yahooSpark(ySyms);
 const viaSpark = got.size;
-// etap 2: brakujące symbole — Yahoo chart v8 po kolei, z odstępem
+// etap 2: brakujące symbole — Yahoo chart v8 po kolei (pomijany, gdy spark całkiem zablokowany: ten sam limit IP)
 const missing = ySyms.filter((s) => !got.has(s));
 const errs = new Map();
-if (missing.length) {
+let chartOk = 0;
+if (missing.length && viaSpark > 0) {
   await yahooSession();
   let streak = 0; // bezpiecznik: po 3 kolejnych awariach (np. 429) nie męczymy dalej Yahoo
   for (const s of missing) {
     if (streak >= 3) { errs.set(s, 'pominięty (Yahoo chart: 3 awarie z rzędu)'); continue; }
-    try { got.set(s, await yahooChart(s)); streak = 0; } catch (e) { errs.set(s, e.message); if (!FAIL.has(s)) streak++; }
+    try { got.set(s, await yahooChart(s)); streak = 0; chartOk++; } catch (e) { errs.set(s, e.message); if (!FAIL.has(s)) streak++; }
     await sleep(GAP_MS);
   }
-}
-const srcOf = new Map([...got.keys()].map((s) => [s, missing.includes(s) ? 'Yahoo Finance (chart) ' + s : 'Yahoo Finance ' + s]));
-// etap 3: zapasowe źródła dla pozycji, których Yahoo nie dało; potem ścieżka „stale”
-for (const key of active) {
-  const f = FEEDS[key];
-  if (got.has(f.symbol)) {
-    results[key] = { ...L.buildItem(f, got.get(f.symbol), srcOf.get(f.symbol)), fresh: true };
-    continue;
-  }
-  let note = 'Yahoo: ' + (errs.get(f.symbol) || (FAIL.has(f.symbol) ? 'symulowana awaria' : 'brak w odpowiedzi'));
-  let done = false;
+} else if (missing.length) for (const s of missing) errs.set(s, FAIL.has(s) || FAIL.has('yahoo') ? 'symulowana awaria' : 'Yahoo zablokowane (spark: 429/błąd dla wszystkich partii)');
+
+// etap 3: dla każdego symbolu — Yahoo albo pierwszy działający dostawca zapasowy; wynik scalony z magazynem historii
+const symRes = new Map(); // symbol -> {series, src, note}
+const provCount = {};
+for (const sym of ySyms) {
+  const key0 = active.find((k) => FEEDS[k].symbol === sym);
+  const f = FEEDS[key0];
+  const stored = L.unpackHistory(hist.series[sym]);
+  let note = '';
+  if (got.has(sym)) {
+    try {
+      const m = L.mergeHistory(stored, got.get(sym).series, { primary: true, keepFrom: KEEP_FROM, maxDiffPct: 10 });
+      symRes.set(sym, { series: m.series, src: (missing.includes(sym) ? 'Yahoo Finance (chart) ' : 'Yahoo Finance ') + sym, currency: got.get(sym).currency });
+      provCount.yahoo = (provCount.yahoo || 0) + 1;
+      continue;
+    } catch (e) { note = 'Yahoo: ' + e.message; }
+  } else note = 'Yahoo: ' + (errs.get(sym) || 'brak w odpowiedzi');
   for (const alt of f.alt || []) {
     try {
       if (tripped(alt.provider)) throw new Error('pominięty (bezpiecznik po 2 awariach)');
       let p;
       try {
         if (FAIL.has(alt.provider)) throw new Error('symulowana awaria');
-        p = normalize(await ALT[alt.provider](alt));
+        p = await ALT[alt.provider](alt);
         strikes.set(alt.provider, 0);
       } catch (e) { strikes.set(alt.provider, (strikes.get(alt.provider) || 0) + 1); throw e; }
-      results[key] = { ...L.buildItem(f, p, ALT_LABEL[alt.provider] + ' ' + (alt.symbol || alt.isin || alt.id)), fresh: true, note };
-      done = true; break;
+      const m = L.mergeHistory(stored, p.series, { primary: false, keepFrom: KEEP_FROM });
+      symRes.set(sym, { series: m.series, src: `${ALT_LABEL[alt.provider]} ${alt.symbol || alt.pair || alt.isin || alt.id}` + (stored.length ? ` (+${m.added} dni do historii, zgodność ${m.overlap} wspólnych dni, mediana różnicy ${m.med_diff_pct ?? '—'}%)` : ''), note, currency: f.currency });
+      provCount[alt.provider] = (provCount[alt.provider] || 0) + 1;
+      break;
     } catch (e) { note += `; ${alt.provider}: ${e.message}`; }
-    finally { if (!tripped(alt.provider)) await sleep(alt.provider === 'coingecko' ? 2500 : GAP_MS); }
+    finally { if (!tripped(alt.provider)) await sleep(alt.provider === 'coingecko' ? 6000 : GAP_MS); }
   }
-  if (done) continue;
+  if (!symRes.has(sym)) symRes.set(sym, { series: null, note });
+}
+
+for (const key of active) {
+  const f = FEEDS[key];
+  const r = symRes.get(f.symbol);
+  if (r?.series?.length) {
+    results[key] = { ...L.buildItem(f, { series: r.series, currency: r.currency }, r.src), fresh: true, note: r.note };
+    continue;
+  }
+  let note = r?.note || 'brak źródła';
   // ostatnia deska: sama cena z CoinGecko (krypto), reszta wskaźników z poprzedniego przebiegu
   if (f.fallback?.provider === 'coingecko') {
     try {
@@ -279,7 +337,7 @@ for (const [c, s] of Object.entries(classes)) {
   console.log(`  ${pad(c, 11)} ${pad(s.quant, 6)} | ${s.buy}/${s.hold}/${s.sell} | n=${b.n} kupno ${b.hit_buy ?? '—'}% (n=${b.n_buy}, śr. ${b.avg_fwd_buy ?? '—'}%) vs bazowo ${b.up_all ?? '—'}% (śr. ${b.avg_fwd_all ?? '—'}%); sprzedaż ${b.hit_sell ?? '—'}% (n=${b.n_sell}, śr. ${b.avg_fwd_sell ?? '—'}%)`);
 }
 console.log(`USD/PLN ${USDPLN?.v ?? '—'} (${USDPLN?.src ?? '—'}), EUR/PLN ${EURPLN?.v ?? '—'}, złoto NBP ${gold?.v ?? '—'} PLN/g, Fear&Greed ${fng?.v ?? '—'} ${fng?.label ?? ''}`);
-console.log(`Źródła: Yahoo spark ${viaSpark}/${ySyms.length} symboli, Yahoo chart ${missing.length - errs.size}/${missing.length}, zapasowe ${Object.values(results).filter((r) => r.fresh && r.item && /^(Nasdaq|justETF|CoinGecko)/.test(r.item.src)).length} pozycji`);
+console.log(`Źródła (symbole): Yahoo spark ${viaSpark}/${ySyms.length}, Yahoo chart ${chartOk}/${missing.length}; wg dostawcy: ${JSON.stringify(provCount)}`);
 console.log(`Czas: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 // ---------- reguła 60% i zapis ----------
@@ -307,7 +365,11 @@ for (const k of active) {
   if (!r?.fresh || !r.item) continue; // tylko świeże notowania
   trackItems[k] = [r.item.price, r.item.quant?.score ?? null];
 }
+// magazyn historii — tylko serie pobrane w tym przebiegu (pozostałe zostają bez zmian)
+for (const [sym, r] of symRes) if (r.series?.length) hist.series[sym] = L.packHistory(r.series);
+hist.updated = live.generated_at;
+writeAtomic(OUT_HIST, JSON.stringify(hist) + '\n');
 const track = L.upsertTrack(readJSON(OUT_TRACK, []), day, trackItems, 400);
 writeAtomic(OUT_TRACK, JSON.stringify(track) + '\n');
-console.log(`Zapisano: data/live.js, data/live.json, data/track.json (wpis ${day}, dni w dzienniku: ${track.length}).`);
+console.log(`Zapisano: data/live.js, data/live.json, data/history.json, data/track.json (wpis ${day}, dni w dzienniku: ${track.length}).`);
 process.exit(0);

@@ -1,1244 +1,1573 @@
 {
- "etf:ETFBNDXPL": {
-  "provider": "yahoo",
-  "symbol": "ETFBNDXPL.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 261.7,
-   "feed": 261.7,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:ETFBSPXPL": {
-  "provider": "yahoo",
-  "symbol": "ETFBSPXPL.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 127.62,
-   "feed": 127.62,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:ETFBM40TR": {
-  "provider": "yahoo",
-  "symbol": "ETFBM40TR.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 183.18,
-   "feed": 183.18,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:EUNL": {
-  "provider": "yahoo",
-  "symbol": "EUNL.DE",
-  "currency": "EUR",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 132.32,
-   "feed": 132.325,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+  "etf:ETFBNDXPL": {
+    "provider": "yahoo",
+    "symbol": "ETFBNDXPL.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 261.7,
+      "feed": 261.7,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBNDXPL"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "IE00B4L5Y983",
-    "currency": "EUR"
-   }
-  ]
- },
- "etf:ETFBS80TR": {
-  "provider": "yahoo",
-  "symbol": "ETFBS80TR.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 494.2,
-   "feed": 494.2,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:IS3N": {
-  "provider": "yahoo",
-  "symbol": "IS3N.DE",
-  "currency": "EUR",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 44.18,
-   "feed": 44.179,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+  "etf:ETFBSPXPL": {
+    "provider": "yahoo",
+    "symbol": "ETFBSPXPL.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 127.62,
+      "feed": 127.62,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBSPXPL"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "IE00BKM4GZ66",
-    "currency": "EUR"
-   }
-  ]
- },
- "etf:ETFPZUW140TBSP": {
-  "provider": "yahoo",
-  "symbol": "ETFPZUW140TBSP.WA",
-  "currency": "PLN",
-  "note_pl": "Notowany na GPW; migawka nie miała ceny, więc brak porównania (Yahoo podaje 102,90 PLN na 28.12.2026). Notowany dopiero od 17.12.2026 — brak sygnału i testu wstecznego do czasu zebrania 12 mies. historii.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": null,
-   "snapshot": null,
-   "feed": null,
-   "diff_pct": null,
-   "history_from": "2026-12-17"
-  }
- },
- "etf:ETFPZUW140WLD": {
-  "provider": "yahoo",
-  "symbol": "ETFPZUW140WLD.WA",
-  "currency": "PLN",
-  "note_pl": "Notowany na GPW; migawka nie miała ceny, więc brak porównania (Yahoo podaje 105,00 PLN na 28.12.2026). Notowany dopiero od 17.12.2026 — brak sygnału i testu wstecznego do czasu zebrania 12 mies. historii.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": null,
-   "snapshot": null,
-   "feed": null,
-   "diff_pct": null,
-   "history_from": "2026-12-17"
-  }
- },
- "etf:ETFBW20TR": {
-  "provider": "yahoo",
-  "symbol": "ETFBW20TR.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 86.47,
-   "feed": 86.47,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:ETFBTBSP": {
-  "provider": "yahoo",
-  "symbol": "ETFBTBSP.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 230.4,
-   "feed": 230.4,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "etf:4GLD": {
-  "provider": "yahoo",
-  "symbol": "4GLD.DE",
-  "currency": "EUR",
-  "note_pl": "Xetra-Gold (Xetra), EUR. Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 108.02,
-   "feed": 108.02,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+  "etf:ETFBM40TR": {
+    "provider": "yahoo",
+    "symbol": "ETFBM40TR.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 183.18,
+      "feed": 183.18,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBM40TR"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "DE000A0S9GB0",
-    "currency": "EUR"
-   }
-  ]
- },
- "etf:ETFBCASH": {
-  "provider": "yahoo",
-  "symbol": "ETFBCASH.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 148.98,
-   "feed": 148.98,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "stocks:ant": {
-  "provider": "yahoo",
-  "symbol": "ANT",
-  "currency": "USD",
-  "note_pl": "Debiut giełdowy 19.11.2026 — historia krótsza niż 12 mies., więc sygnał i test wsteczny są puste.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 154.16,
-   "feed": 154.16,
-   "diff_pct": 0,
-   "history_from": "2026-11-19"
+  "etf:EUNL": {
+    "provider": "yahoo",
+    "symbol": "EUNL.DE",
+    "currency": "EUR",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 132.32,
+      "feed": 132.325,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "justetf",
+        "isin": "IE00B4L5Y983",
+        "currency": "EUR"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "EUNL-DE",
+        "currency": "EUR"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "etf:ETFBS80TR": {
+    "provider": "yahoo",
+    "symbol": "ETFBS80TR.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 494.2,
+      "feed": 494.2,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBS80TR"
+      }
+    ]
+  },
+  "etf:IS3N": {
+    "provider": "yahoo",
+    "symbol": "IS3N.DE",
+    "currency": "EUR",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 44.18,
+      "feed": 44.179,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "justetf",
+        "isin": "IE00BKM4GZ66",
+        "currency": "EUR"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "IS3N-DE",
+        "currency": "EUR"
+      }
+    ]
+  },
+  "etf:ETFPZUW140TBSP": {
+    "provider": "yahoo",
+    "symbol": "ETFPZUW140TBSP.WA",
+    "currency": "PLN",
+    "note_pl": "Notowany na GPW; migawka nie miała ceny, więc brak porównania (Yahoo podaje 102,90 PLN na 28.12.2026). Notowany dopiero od 17.12.2026 — brak sygnału i testu wstecznego do czasu zebrania 12 mies. historii.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": null,
+      "snapshot": null,
+      "feed": null,
+      "diff_pct": null,
+      "history_from": "2026-12-17"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFPZUW140TBSP"
+      }
+    ]
+  },
+  "etf:ETFPZUW140WLD": {
+    "provider": "yahoo",
+    "symbol": "ETFPZUW140WLD.WA",
+    "currency": "PLN",
+    "note_pl": "Notowany na GPW; migawka nie miała ceny, więc brak porównania (Yahoo podaje 105,00 PLN na 28.12.2026). Notowany dopiero od 17.12.2026 — brak sygnału i testu wstecznego do czasu zebrania 12 mies. historii.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": null,
+      "snapshot": null,
+      "feed": null,
+      "diff_pct": null,
+      "history_from": "2026-12-17"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFPZUW140WLD"
+      }
+    ]
+  },
+  "etf:ETFBW20TR": {
+    "provider": "yahoo",
+    "symbol": "ETFBW20TR.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 86.47,
+      "feed": 86.47,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBW20TR"
+      }
+    ]
+  },
+  "etf:ETFBTBSP": {
+    "provider": "yahoo",
+    "symbol": "ETFBTBSP.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 230.4,
+      "feed": 230.4,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBTBSP"
+      }
+    ]
+  },
+  "etf:4GLD": {
+    "provider": "yahoo",
+    "symbol": "4GLD.DE",
+    "currency": "EUR",
+    "note_pl": "Xetra-Gold (Xetra), EUR. Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 108.02,
+      "feed": 108.02,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "justetf",
+        "isin": "DE000A0S9GB0",
+        "currency": "EUR"
+      }
+    ]
+  },
+  "etf:ETFBCASH": {
+    "provider": "yahoo",
+    "symbol": "ETFBCASH.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 148.98,
+      "feed": 148.98,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBCASH"
+      }
+    ]
+  },
+  "stocks:ant": {
+    "provider": "yahoo",
     "symbol": "ANT",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:nvda": {
-  "provider": "yahoo",
-  "symbol": "NVDA",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 141.83,
-   "feed": 141.85,
-   "diff_pct": 0.01,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Debiut giełdowy 19.11.2026 — historia krótsza niż 12 mies., więc sygnał i test wsteczny są puste.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 154.16,
+      "feed": 154.16,
+      "diff_pct": 0,
+      "history_from": "2026-11-19"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "ANT",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "ANT",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:nvda": {
+    "provider": "yahoo",
     "symbol": "NVDA",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:spcx": {
-  "provider": "yahoo",
-  "symbol": "SPCX",
-  "currency": "USD",
-  "note_pl": "Debiut giełdowy 12.06.2026 — historia krótsza niż 12 mies., więc sygnał i test wsteczny są puste.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 154.41,
-   "feed": 154.47,
-   "diff_pct": 0.04,
-   "history_from": "2026-06-12"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 141.83,
+      "feed": 141.85,
+      "diff_pct": 0.01,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "NVDA",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "NVDA",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:spcx": {
+    "provider": "yahoo",
     "symbol": "SPCX",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:avgo": {
-  "provider": "yahoo",
-  "symbol": "AVGO",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 404.12,
-   "feed": 404.12,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Debiut giełdowy 12.06.2026 — historia krótsza niż 12 mies., więc sygnał i test wsteczny są puste.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 154.41,
+      "feed": 154.47,
+      "diff_pct": 0.04,
+      "history_from": "2026-06-12"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "SPCX",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "SPCX",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:avgo": {
+    "provider": "yahoo",
     "symbol": "AVGO",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:mu": {
-  "provider": "yahoo",
-  "symbol": "MU",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 746.26,
-   "feed": 746.26,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 404.12,
+      "feed": 404.12,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "AVGO",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "AVGO",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:mu": {
+    "provider": "yahoo",
     "symbol": "MU",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:ale-wa": {
-  "provider": "yahoo",
-  "symbol": "ALE.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 74.89,
-   "feed": 74.89,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "stocks:pltr": {
-  "provider": "yahoo",
-  "symbol": "PLTR",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 206.81,
-   "feed": 206.82,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 746.26,
+      "feed": 746.26,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "MU",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "MU",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:ale-wa": {
+    "provider": "yahoo",
+    "symbol": "ALE.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 74.89,
+      "feed": 74.89,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ALE"
+      }
+    ]
+  },
+  "stocks:pltr": {
+    "provider": "yahoo",
     "symbol": "PLTR",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:meta": {
-  "provider": "yahoo",
-  "symbol": "META",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 729.11,
-   "feed": 729.11,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 206.81,
+      "feed": 206.82,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "PLTR",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "PLTR",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:meta": {
+    "provider": "yahoo",
     "symbol": "META",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:amd": {
-  "provider": "yahoo",
-  "symbol": "AMD",
-  "currency": "USD",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 484.13,
-   "feed": 484.13,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 729.11,
+      "feed": 729.11,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "META",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "META",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:amd": {
+    "provider": "yahoo",
     "symbol": "AMD",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "stocks:lpp-wa": {
-  "provider": "yahoo",
-  "symbol": "LPP.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 32340,
-   "feed": 32340,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "stocks:cdr-wa": {
-  "provider": "yahoo",
-  "symbol": "CDR.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 306.9,
-   "feed": 306.9,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "stocks:pkn-wa": {
-  "provider": "yahoo",
-  "symbol": "PKN.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 128.38,
-   "feed": 128.38,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "watch:GOOGL": {
-  "provider": "yahoo",
-  "symbol": "GOOGL",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 290.16,
-   "feed": 290.16,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 484.13,
+      "feed": 484.13,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "AMD",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "AMD",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "stocks:lpp-wa": {
+    "provider": "yahoo",
+    "symbol": "LPP.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 32340,
+      "feed": 32340,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "LPP"
+      }
+    ]
+  },
+  "stocks:cdr-wa": {
+    "provider": "yahoo",
+    "symbol": "CDR.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 306.9,
+      "feed": 306.9,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "CDR"
+      }
+    ]
+  },
+  "stocks:pkn-wa": {
+    "provider": "yahoo",
+    "symbol": "PKN.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 128.38,
+      "feed": 128.38,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "PKN"
+      }
+    ]
+  },
+  "watch:GOOGL": {
+    "provider": "yahoo",
     "symbol": "GOOGL",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:AMZN": {
-  "provider": "yahoo",
-  "symbol": "AMZN",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 274.04,
-   "feed": 274.04,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 290.16,
+      "feed": 290.16,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "GOOGL",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "GOOGL",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:AMZN": {
+    "provider": "yahoo",
     "symbol": "AMZN",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:CRM": {
-  "provider": "yahoo",
-  "symbol": "CRM",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 156.02,
-   "feed": 156.03,
-   "diff_pct": 0.01,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 274.04,
+      "feed": 274.04,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "AMZN",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "AMZN",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:CRM": {
+    "provider": "yahoo",
     "symbol": "CRM",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:UNH": {
-  "provider": "yahoo",
-  "symbol": "UNH",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 355.22,
-   "feed": 355.21,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 156.02,
+      "feed": 156.03,
+      "diff_pct": 0.01,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "CRM",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "CRM",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:UNH": {
+    "provider": "yahoo",
     "symbol": "UNH",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:TSM": {
-  "provider": "yahoo",
-  "symbol": "TSM",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 348.07,
-   "feed": 348.03,
-   "diff_pct": -0.01,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 355.22,
+      "feed": 355.21,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "UNH",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "UNH",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:TSM": {
+    "provider": "yahoo",
     "symbol": "TSM",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:ADBE": {
-  "provider": "yahoo",
-  "symbol": "ADBE",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 207.25,
-   "feed": 207.25,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 348.07,
+      "feed": 348.03,
+      "diff_pct": -0.01,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "TSM",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "TSM",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:ADBE": {
+    "provider": "yahoo",
     "symbol": "ADBE",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:NVO": {
-  "provider": "yahoo",
-  "symbol": "NVO",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 40.55,
-   "feed": 40.55,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 207.25,
+      "feed": 207.25,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "ADBE",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "ADBE",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:NVO": {
+    "provider": "yahoo",
     "symbol": "NVO",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:PYPL": {
-  "provider": "yahoo",
-  "symbol": "PYPL",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 56.81,
-   "feed": 56.81,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 40.55,
+      "feed": 40.55,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "NVO",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "NVO",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:PYPL": {
+    "provider": "yahoo",
     "symbol": "PYPL",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "watch:MELI": {
-  "provider": "yahoo",
-  "symbol": "MELI",
-  "currency": "USD",
-  "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 1515.59,
-   "feed": 1515.59,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 56.81,
+      "feed": 56.81,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "PYPL",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "PYPL",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "watch:MELI": {
+    "provider": "yahoo",
     "symbol": "MELI",
-    "assetclass": "stocks"
-   }
-  ]
- },
- "bonds:EDO": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
- },
- "bonds:COI": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
- },
- "bonds:TOS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
- },
- "bonds:ROR": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
- },
- "bonds:ETFBCASH": {
-  "provider": "yahoo",
-  "symbol": "ETFBCASH.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam fundusz co etf:ETFBCASH (pobierany raz).",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 148.98,
-   "feed": 148.98,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "bonds:ETFBTBSP": {
-  "provider": "yahoo",
-  "symbol": "ETFBTBSP.WA",
-  "currency": "PLN",
-  "note_pl": "Ten sam fundusz co etf:ETFBTBSP (pobierany raz).",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 230.4,
-   "feed": 230.4,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "bonds:IB01": {
-  "provider": "yahoo",
-  "symbol": "IB01.L",
-  "currency": "USD",
-  "note_pl": "LSE, linia w USD.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 123.24,
-   "feed": 123.2428,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
-  }
- },
- "bonds:VAGF": {
-  "provider": "yahoo",
-  "symbol": "VAGF.DE",
-  "currency": "EUR",
-  "note_pl": "Xetra, EUR.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 23.45,
-   "feed": 23.455,
-   "diff_pct": 0.02,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Lista obserwowanych; ten sam symbol co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 1515.59,
+      "feed": 1515.59,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "MELI",
+        "assetclass": "stocks"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "MELI",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "IE00BG47KH54",
-    "currency": "EUR"
-   }
-  ]
- },
- "bonds:IDTL": {
-  "provider": "yahoo",
-  "symbol": "IDTL.L",
-  "currency": "USD",
-  "note_pl": "LSE, linia w USD (cena ok. 3 USD za jednostkę). Wersja dystrybucyjna — zwroty liczone z cen skorygowanych o dywidendy.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 2.95,
-   "feed": 2.947,
-   "diff_pct": -0.1,
-   "history_from": "2024-12-24"
-  }
- },
- "bonds:PL10Y": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "%",
-  "note_pl": "Rentowność polskich obligacji 10-letnich — brak darmowego, stabilnego źródła dziennego bez klucza (Stooq niedostępny); wartość z migawki."
- },
- "bonds:US10Y_DE10Y": {
-  "provider": "yahoo",
-  "symbol": "^TNX",
-  "currency": "%",
-  "note_pl": "Tylko rentowność USA 10Y (indeks CBOE ^TNX, w %); Bund 10Y bez darmowego źródła dziennego. To rentowność, nie cena — zmiany w punktach procentowych, bez sygnału kupna/sprzedaży (wzrost rentowności = spadek cen obligacji).",
-  "kind": "yield",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 5.02,
-   "feed": 5.036,
-   "diff_pct": 0.32,
-   "history_from": "2024-12-30"
-  }
- },
- "bonds:CATALYST_CORP": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Kategoria (wiele emisji Catalyst), brak jednego kursu."
- },
- "metals:XAUUSD": {
-  "provider": "yahoo",
-  "symbol": "GC=F",
-  "currency": "USD",
-  "note_pl": "Yahoo nie ma już kursu spot XAUUSD=X (404) — używany najbliższy kontrakt terminowy COMEX GC=F; różnica względem spotu to zwykle kilka dziesiątych procenta (contango).",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 3593.435,
-   "feed": 3607,
-   "diff_pct": 0.38,
-   "history_from": "2024-12-30"
-  }
- },
- "metals:XAGUSD": {
-  "provider": "yahoo",
-  "symbol": "SI=F",
-  "currency": "USD",
-  "note_pl": "Yahoo nie ma kursu spot XAGUSD=X (404) — używany kontrakt terminowy COMEX SI=F; odchylenie od spotu ok. 1%.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 41.688,
-   "feed": 42.1,
-   "diff_pct": 0.99,
-   "history_from": "2024-12-30"
-  }
- },
- "metals:SGLN": {
-  "provider": "yahoo",
-  "symbol": "SGLN.L",
-  "currency": "GBp",
-  "note_pl": "LSE, cena w pensach (GBp), nie w funtach.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 5519,
-   "feed": 5519,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
+  "bonds:EDO": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "IE00B4ND3602",
-    "currency": "GBp"
-   }
-  ]
- },
- "metals:PHYSICAL": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Cena sztabki u dealera (Tavex) z marżą — brak darmowego API; kierunek wyznacza złoto spot (metals:XAUUSD) i cena złota NBP w sekcji macro."
- },
- "metals:HGUSD": {
-  "provider": "yahoo",
-  "symbol": "HG=F",
-  "currency": "USD",
-  "note_pl": "Kontrakt terminowy COMEX na miedź (USD za funt) — ten sam instrument co w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 5.4805,
-   "feed": 5.477,
-   "diff_pct": -0.06,
-   "history_from": "2024-12-30"
-  }
- },
- "metals:PLUSD": {
-  "provider": "yahoo",
-  "symbol": "PL=F",
-  "currency": "USD",
-  "note_pl": "Yahoo nie ma kursu spot XPTUSD=X (404) — kontrakt terminowy NYMEX PL=F.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 1375.65,
-   "feed": 1374.9,
-   "diff_pct": -0.05,
-   "history_from": "2024-12-30"
-  }
- },
- "metals:PAUSD": {
-  "provider": "yahoo",
-  "symbol": "PA=F",
-  "currency": "USD",
-  "note_pl": "Yahoo nie ma kursu spot XPDUSD=X (404) — kontrakt terminowy NYMEX PA=F.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 922.5,
-   "feed": 921.5,
-   "diff_pct": -0.11,
-   "history_from": "2024-12-30"
-  }
- },
- "metals:GDX": {
-  "provider": "yahoo",
-  "symbol": "GDX.L",
-  "currency": "USD",
-  "note_pl": "LSE, linia w USD (nie amerykański GDX). Uwaga: cena z migawki (89,31 z 24.12) zgodna, ale perf_pct.m1 w migawce (+10,3%) nie zgadza się z notowaniami (≈ −0,7% do 1,1%) — prawdopodobnie błąd w migawce.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 89.31,
-   "feed": 89.31,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
-  }
- },
- "metals:SGLD": {
-  "provider": "yahoo",
-  "symbol": "SGLD.L",
-  "currency": "USD",
-  "note_pl": "LSE, linia w USD.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 349.94,
-   "feed": 349.94,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
-  }
- },
- "metals:REVXAU": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Pozycja opisuje dostępność złota w aplikacji Revolut, nie osobny instrument; cena podąża za złotem spot (metals:XAUUSD)."
- },
- "realestate:gdansk_rynek_wtorny": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
- },
- "realestate:gdansk_rynek_pierwotny": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
- },
- "realestate:trojmiasto_vs_metropolie": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
- },
- "realestate:najem_gdansk": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Stawki najmu z ogłoszeń (RealnyMetr) — brak dziennego API."
- },
- "realestate:kawalerki_gdansk": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny ofertowe z portali — brak dziennego API."
- },
- "realestate:dzialki_pomorze": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny z Rejestru Cen Nieruchomości (RCN) — dane nieregularne, brak dziennego API."
- },
- "realestate:domy_pod_gdanskiem": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny z aktów notarialnych (RCN) — dane nieregularne, brak dziennego API."
- },
- "realestate:grunty_rolne_pomorskie": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PLN",
-  "note_pl": "Ceny GUS publikowane półrocznie — brak notowań dziennych."
- },
- "realestate:dom_development": {
-  "provider": "yahoo",
-  "symbol": "DOM.WA",
-  "currency": "PLN",
-  "note_pl": "GPW.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 266,
-   "feed": 266,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "realestate:murapol": {
-  "provider": "yahoo",
-  "symbol": "MUR.WA",
-  "currency": "PLN",
-  "note_pl": "GPW.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 38,
-   "feed": 38,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
-  }
- },
- "realestate:iwdp": {
-  "provider": "yahoo",
-  "symbol": "IWDP.L",
-  "currency": "GBp",
-  "note_pl": "LSE, cena w pensach (GBp). Wersja dystrybucyjna — zwroty z cen skorygowanych o dywidendy.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 1954,
-   "feed": 1954,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
+  "bonds:COI": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "IE00B1FZS350",
-    "currency": "GBp"
-   }
-  ]
- },
- "realestate:vnq": {
-  "provider": "yahoo",
-  "symbol": "VNQ",
-  "currency": "USD",
-  "note_pl": "NYSE Arca. Fundusz wypłaca dywidendy — zwroty z cen skorygowanych.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 98.08,
-   "feed": 98.08,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+  "bonds:TOS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "bonds:ROR": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Detaliczne obligacje skarbowe — kupowane po stałej cenie 100 PLN, bez notowań giełdowych; zmienia się tylko oprocentowanie (komunikaty MF)."
+  },
+  "bonds:ETFBCASH": {
+    "provider": "yahoo",
+    "symbol": "ETFBCASH.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam fundusz co etf:ETFBCASH (pobierany raz).",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 148.98,
+      "feed": 148.98,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBCASH"
+      }
+    ]
+  },
+  "bonds:ETFBTBSP": {
+    "provider": "yahoo",
+    "symbol": "ETFBTBSP.WA",
+    "currency": "PLN",
+    "note_pl": "Ten sam fundusz co etf:ETFBTBSP (pobierany raz).",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 230.4,
+      "feed": 230.4,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "ETFBTBSP"
+      }
+    ]
+  },
+  "bonds:IB01": {
+    "provider": "yahoo",
+    "symbol": "IB01.L",
+    "currency": "USD",
+    "note_pl": "LSE, linia w USD.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 123.24,
+      "feed": 123.2428,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "IB01-GB",
+        "currency": "USD"
+      }
+    ]
+  },
+  "bonds:VAGF": {
+    "provider": "yahoo",
+    "symbol": "VAGF.DE",
+    "currency": "EUR",
+    "note_pl": "Xetra, EUR.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 23.45,
+      "feed": 23.455,
+      "diff_pct": 0.02,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "justetf",
+        "isin": "IE00BG47KH54",
+        "currency": "EUR"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "VAGF-DE",
+        "currency": "EUR"
+      }
+    ]
+  },
+  "bonds:IDTL": {
+    "provider": "yahoo",
+    "symbol": "IDTL.L",
+    "currency": "USD",
+    "note_pl": "LSE, linia w USD (cena ok. 3 USD za jednostkę). Wersja dystrybucyjna — zwroty liczone z cen skorygowanych o dywidendy.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 2.95,
+      "feed": 2.947,
+      "diff_pct": -0.1,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "IDTL-GB",
+        "currency": "USD"
+      }
+    ]
+  },
+  "bonds:PL10Y": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "%",
+    "note_pl": "Rentowność polskich obligacji 10-letnich — brak darmowego, stabilnego źródła dziennego bez klucza (Stooq niedostępny); wartość z migawki."
+  },
+  "bonds:US10Y_DE10Y": {
+    "provider": "yahoo",
+    "symbol": "^TNX",
+    "currency": "%",
+    "note_pl": "Tylko rentowność USA 10Y (indeks CBOE ^TNX, w %); Bund 10Y bez darmowego źródła dziennego. To rentowność, nie cena — zmiany w punktach procentowych, bez sygnału kupna/sprzedaży (wzrost rentowności = spadek cen obligacji).",
+    "kind": "yield",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 5.02,
+      "feed": 5.036,
+      "diff_pct": 0.32,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "US10Y",
+        "currency": "%"
+      }
+    ]
+  },
+  "bonds:CATALYST_CORP": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Kategoria (wiele emisji Catalyst), brak jednego kursu."
+  },
+  "metals:XAUUSD": {
+    "provider": "yahoo",
+    "symbol": "GC=F",
+    "currency": "USD",
+    "note_pl": "Yahoo nie ma już kursu spot XAUUSD=X (404) — używany najbliższy kontrakt terminowy COMEX GC=F; różnica względem spotu to zwykle kilka dziesiątych procenta (contango).",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 3593.435,
+      "feed": 3607,
+      "diff_pct": 0.38,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "@GC.1",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:XAGUSD": {
+    "provider": "yahoo",
+    "symbol": "SI=F",
+    "currency": "USD",
+    "note_pl": "Yahoo nie ma kursu spot XAGUSD=X (404) — używany kontrakt terminowy COMEX SI=F; odchylenie od spotu ok. 1%.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 41.688,
+      "feed": 42.1,
+      "diff_pct": 0.99,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "@SI.1",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:SGLN": {
+    "provider": "yahoo",
+    "symbol": "SGLN.L",
+    "currency": "GBp",
+    "note_pl": "LSE, cena w pensach (GBp), nie w funtach.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 5519,
+      "feed": 5519,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "SGLN-GB",
+        "currency": "GBp"
+      },
+      {
+        "provider": "justetf",
+        "isin": "IE00B4ND3602",
+        "currency": "GBp"
+      }
+    ]
+  },
+  "metals:PHYSICAL": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Cena sztabki u dealera (Tavex) z marżą — brak darmowego API; kierunek wyznacza złoto spot (metals:XAUUSD) i cena złota NBP w sekcji macro."
+  },
+  "metals:HGUSD": {
+    "provider": "yahoo",
+    "symbol": "HG=F",
+    "currency": "USD",
+    "note_pl": "Kontrakt terminowy COMEX na miedź (USD za funt) — ten sam instrument co w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 5.4805,
+      "feed": 5.477,
+      "diff_pct": -0.06,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "@HG.1",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:PLUSD": {
+    "provider": "yahoo",
+    "symbol": "PL=F",
+    "currency": "USD",
+    "note_pl": "Yahoo nie ma kursu spot XPTUSD=X (404) — kontrakt terminowy NYMEX PL=F.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 1375.65,
+      "feed": 1374.9,
+      "diff_pct": -0.05,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "@PL.1",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:PAUSD": {
+    "provider": "yahoo",
+    "symbol": "PA=F",
+    "currency": "USD",
+    "note_pl": "Yahoo nie ma kursu spot XPDUSD=X (404) — kontrakt terminowy NYMEX PA=F.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 922.5,
+      "feed": 921.5,
+      "diff_pct": -0.11,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "@PA.1",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:GDX": {
+    "provider": "yahoo",
+    "symbol": "GDX.L",
+    "currency": "USD",
+    "note_pl": "LSE, linia w USD (nie amerykański GDX). Uwaga: cena z migawki (89,31 z 24.12) zgodna, ale perf_pct.m1 w migawce (+10,3%) nie zgadza się z notowaniami (≈ −0,7% do 1,1%) — prawdopodobnie błąd w migawce.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 89.31,
+      "feed": 89.31,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "GDX-GB",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:SGLD": {
+    "provider": "yahoo",
+    "symbol": "SGLD.L",
+    "currency": "USD",
+    "note_pl": "LSE, linia w USD.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 349.94,
+      "feed": 349.94,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "SGLD-GB",
+        "currency": "USD"
+      }
+    ]
+  },
+  "metals:REVXAU": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Pozycja opisuje dostępność złota w aplikacji Revolut, nie osobny instrument; cena podąża za złotem spot (metals:XAUUSD)."
+  },
+  "realestate:gdansk_rynek_wtorny": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
+  },
+  "realestate:gdansk_rynek_pierwotny": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
+  },
+  "realestate:trojmiasto_vs_metropolie": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny transakcyjne NBP (baza BaRN) publikowane kwartalnie — brak notowań dziennych."
+  },
+  "realestate:najem_gdansk": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Stawki najmu z ogłoszeń (RealnyMetr) — brak dziennego API."
+  },
+  "realestate:kawalerki_gdansk": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny ofertowe z portali — brak dziennego API."
+  },
+  "realestate:dzialki_pomorze": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny z Rejestru Cen Nieruchomości (RCN) — dane nieregularne, brak dziennego API."
+  },
+  "realestate:domy_pod_gdanskiem": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny z aktów notarialnych (RCN) — dane nieregularne, brak dziennego API."
+  },
+  "realestate:grunty_rolne_pomorskie": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PLN",
+    "note_pl": "Ceny GUS publikowane półrocznie — brak notowań dziennych."
+  },
+  "realestate:dom_development": {
+    "provider": "yahoo",
+    "symbol": "DOM.WA",
+    "currency": "PLN",
+    "note_pl": "GPW.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 266,
+      "feed": 266,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "DOM"
+      }
+    ]
+  },
+  "realestate:murapol": {
+    "provider": "yahoo",
+    "symbol": "MUR.WA",
+    "currency": "PLN",
+    "note_pl": "GPW.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 38,
+      "feed": 38,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "biznesradar",
+        "symbol": "MUR"
+      }
+    ]
+  },
+  "realestate:iwdp": {
+    "provider": "yahoo",
+    "symbol": "IWDP.L",
+    "currency": "GBp",
+    "note_pl": "LSE, cena w pensach (GBp). Wersja dystrybucyjna — zwroty z cen skorygowanych o dywidendy.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 1954,
+      "feed": 1954,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "IWDP-GB",
+        "currency": "GBp"
+      },
+      {
+        "provider": "justetf",
+        "isin": "IE00B1FZS350",
+        "currency": "GBp"
+      }
+    ]
+  },
+  "realestate:vnq": {
+    "provider": "yahoo",
     "symbol": "VNQ",
-    "assetclass": "etf"
-   }
-  ]
- },
- "movables:TRADING_CARDS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PTS",
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:LUXURY_WATCHES": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "USD",
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:FINE_ART": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:LEGO_SETS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:DIAMONDS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PTS",
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:CLASSIC_CARS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "PTS",
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:LUXURY_HANDBAGS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:FINE_WINE": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:NUMISMATICS_COINS": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "movables:RARE_WHISKY": {
-  "provider": "none",
-  "symbol": null,
-  "currency": null,
-  "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
- },
- "crypto:BTC": {
-  "provider": "yahoo",
-  "symbol": "BTC-USD",
-  "currency": "USD",
-  "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „bitcoin”.",
-  "fallback": {
-   "provider": "coingecko",
-   "id": "bitcoin"
+    "currency": "USD",
+    "note_pl": "NYSE Arca. Fundusz wypłaca dywidendy — zwroty z cen skorygowanych.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 98.08,
+      "feed": 98.08,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "VNQ",
+        "assetclass": "etf"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "VNQ",
+        "currency": "USD"
+      }
+    ]
   },
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 48640.18,
-   "feed": 48655.4219,
-   "diff_pct": 0.03,
-   "history_from": "2024-12-28"
+  "movables:TRADING_CARDS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PTS",
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "coingecko",
-    "id": "bitcoin"
-   }
-  ]
- },
- "crypto:ETH": {
-  "provider": "yahoo",
-  "symbol": "ETH-USD",
-  "currency": "USD",
-  "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „ethereum”.",
-  "fallback": {
-   "provider": "coingecko",
-   "id": "ethereum"
+  "movables:LUXURY_WATCHES": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "USD",
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 1555.13,
-   "feed": 1558.23,
-   "diff_pct": 0.2,
-   "history_from": "2024-12-28"
+  "movables:FINE_ART": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "coingecko",
-    "id": "ethereum"
-   }
-  ]
- },
- "crypto:XRP": {
-  "provider": "yahoo",
-  "symbol": "XRP-USD",
-  "currency": "USD",
-  "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „ripple”.",
-  "fallback": {
-   "provider": "coingecko",
-   "id": "ripple"
+  "movables:LEGO_SETS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 0.76462,
-   "feed": 0.7665,
-   "diff_pct": 0.25,
-   "history_from": "2024-12-28"
+  "movables:DIAMONDS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PTS",
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "coingecko",
-    "id": "ripple"
-   }
-  ]
- },
- "crypto:SOL": {
-  "provider": "yahoo",
-  "symbol": "SOL-USD",
-  "currency": "USD",
-  "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „solana”.",
-  "fallback": {
-   "provider": "coingecko",
-   "id": "solana"
+  "movables:CLASSIC_CARS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "PTS",
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 59.279,
-   "feed": 59.31,
-   "diff_pct": 0.05,
-   "history_from": "2024-12-28"
+  "movables:LUXURY_HANDBAGS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "coingecko",
-    "id": "solana"
-   }
-  ]
- },
- "crypto:BNB": {
-  "provider": "yahoo",
-  "symbol": "BNB-USD",
-  "currency": "USD",
-  "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „binancecoin”.",
-  "fallback": {
-   "provider": "coingecko",
-   "id": "binancecoin"
+  "movables:FINE_WINE": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 459.85,
-   "feed": 460.34,
-   "diff_pct": 0.11,
-   "history_from": "2024-12-28"
+  "movables:NUMISMATICS_COINS": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "coingecko",
-    "id": "binancecoin"
-   }
-  ]
- },
- "crypto:IBIT": {
-  "provider": "yahoo",
-  "symbol": "IBIT",
-  "currency": "USD",
-  "note_pl": "Nasdaq.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 27.52,
-   "feed": 27.52,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+  "movables:RARE_WHISKY": {
+    "provider": "none",
+    "symbol": null,
+    "currency": null,
+    "note_pl": "Indeks kolekcjonerski publikowany miesięcznie lub rzadziej (często za paywallem) — brak darmowych notowań dziennych; wartość z migawki."
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "crypto:BTC": {
+    "provider": "yahoo",
+    "symbol": "BTC-USD",
+    "currency": "USD",
+    "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „bitcoin”.",
+    "fallback": {
+      "provider": "coingecko",
+      "id": "bitcoin"
+    },
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 48640.18,
+      "feed": 48655.4219,
+      "diff_pct": 0.03,
+      "history_from": "2024-12-28"
+    },
+    "alt": [
+      {
+        "provider": "kraken",
+        "pair": "XBTUSD"
+      },
+      {
+        "provider": "coingecko",
+        "id": "bitcoin"
+      }
+    ]
+  },
+  "crypto:ETH": {
+    "provider": "yahoo",
+    "symbol": "ETH-USD",
+    "currency": "USD",
+    "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „ethereum”.",
+    "fallback": {
+      "provider": "coingecko",
+      "id": "ethereum"
+    },
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 1555.13,
+      "feed": 1558.23,
+      "diff_pct": 0.2,
+      "history_from": "2024-12-28"
+    },
+    "alt": [
+      {
+        "provider": "kraken",
+        "pair": "ETHUSD"
+      },
+      {
+        "provider": "coingecko",
+        "id": "ethereum"
+      }
+    ]
+  },
+  "crypto:XRP": {
+    "provider": "yahoo",
+    "symbol": "XRP-USD",
+    "currency": "USD",
+    "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „ripple”.",
+    "fallback": {
+      "provider": "coingecko",
+      "id": "ripple"
+    },
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 0.76462,
+      "feed": 0.7665,
+      "diff_pct": 0.25,
+      "history_from": "2024-12-28"
+    },
+    "alt": [
+      {
+        "provider": "kraken",
+        "pair": "XRPUSD"
+      },
+      {
+        "provider": "coingecko",
+        "id": "ripple"
+      }
+    ]
+  },
+  "crypto:SOL": {
+    "provider": "yahoo",
+    "symbol": "SOL-USD",
+    "currency": "USD",
+    "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „solana”.",
+    "fallback": {
+      "provider": "coingecko",
+      "id": "solana"
+    },
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 59.279,
+      "feed": 59.31,
+      "diff_pct": 0.05,
+      "history_from": "2024-12-28"
+    },
+    "alt": [
+      {
+        "provider": "kraken",
+        "pair": "SOLUSD"
+      },
+      {
+        "provider": "coingecko",
+        "id": "solana"
+      }
+    ]
+  },
+  "crypto:BNB": {
+    "provider": "yahoo",
+    "symbol": "BNB-USD",
+    "currency": "USD",
+    "note_pl": "Yahoo (CoinMarketCap, dzienne świece UTC); zapas dla ostatniej ceny: CoinGecko „binancecoin”.",
+    "fallback": {
+      "provider": "coingecko",
+      "id": "binancecoin"
+    },
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 459.85,
+      "feed": 460.34,
+      "diff_pct": 0.11,
+      "history_from": "2024-12-28"
+    },
+    "alt": [
+      {
+        "provider": "kraken",
+        "pair": "BNBUSD"
+      },
+      {
+        "provider": "coingecko",
+        "id": "binancecoin"
+      }
+    ]
+  },
+  "crypto:IBIT": {
+    "provider": "yahoo",
     "symbol": "IBIT",
-    "assetclass": "etf"
-   }
-  ]
- },
- "crypto:ETHA": {
-  "provider": "yahoo",
-  "symbol": "ETHA",
-  "currency": "USD",
-  "note_pl": "Nasdaq.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 35.14,
-   "feed": 35.14,
-   "diff_pct": 0,
-   "history_from": "2024-12-30"
+    "currency": "USD",
+    "note_pl": "Nasdaq.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 27.52,
+      "feed": 27.52,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "IBIT",
+        "assetclass": "etf"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "IBIT",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "nasdaq",
+  "crypto:ETHA": {
+    "provider": "yahoo",
     "symbol": "ETHA",
-    "assetclass": "etf"
-   }
-  ]
- },
- "crypto:IB1T": {
-  "provider": "yahoo",
-  "symbol": "IB1T.DE",
-  "currency": "EUR",
-  "note_pl": "Xetra, EUR. Notowany od 24.03.2025.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-28",
-   "snapshot": 4.5296,
-   "feed": 4.5216,
-   "diff_pct": -0.18,
-   "history_from": "2025-03-24"
+    "currency": "USD",
+    "note_pl": "Nasdaq.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 35.14,
+      "feed": 35.14,
+      "diff_pct": 0,
+      "history_from": "2024-12-30"
+    },
+    "alt": [
+      {
+        "provider": "nasdaq",
+        "symbol": "ETHA",
+        "assetclass": "etf"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "ETHA",
+        "currency": "USD"
+      }
+    ]
   },
-  "alt": [
-   {
-    "provider": "justetf",
-    "isin": "XS2940466316",
-    "currency": "EUR"
-   }
-  ]
- },
- "crypto:ETHW": {
-  "provider": "yahoo",
-  "symbol": "ETHW.L",
-  "currency": "USD",
-  "note_pl": "LSE, linia w USD.",
-  "verified": {
-   "checked": "2026-12-28",
-   "snapshot_date": "2026-12-24",
-   "snapshot": 15.515,
-   "feed": 15.515,
-   "diff_pct": 0,
-   "history_from": "2024-12-24"
+  "crypto:IB1T": {
+    "provider": "yahoo",
+    "symbol": "IB1T.DE",
+    "currency": "EUR",
+    "note_pl": "Xetra, EUR. Notowany od 24.03.2025.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-28",
+      "snapshot": 4.5296,
+      "feed": 4.5216,
+      "diff_pct": -0.18,
+      "history_from": "2025-03-24"
+    },
+    "alt": [
+      {
+        "provider": "justetf",
+        "isin": "XS2940466316",
+        "currency": "EUR"
+      },
+      {
+        "provider": "cnbc",
+        "symbol": "IB1T-DE",
+        "currency": "EUR"
+      }
+    ]
+  },
+  "crypto:ETHW": {
+    "provider": "yahoo",
+    "symbol": "ETHW.L",
+    "currency": "USD",
+    "note_pl": "LSE, linia w USD.",
+    "verified": {
+      "checked": "2026-12-28",
+      "snapshot_date": "2026-12-24",
+      "snapshot": 15.515,
+      "feed": 15.515,
+      "diff_pct": 0,
+      "history_from": "2024-12-24"
+    },
+    "alt": [
+      {
+        "provider": "cnbc",
+        "symbol": "ETHW-GB",
+        "currency": "USD"
+      }
+    ]
+  },
+  "crypto:EURR": {
+    "provider": "none",
+    "symbol": null,
+    "currency": "EUR",
+    "note_pl": "Revolut EURR: symbol EURR-USD w Yahoo to inny token (StablR Euro, ok. 1,016 USD, a nie 1 EUR ≈ 1,07 USD), a CoinGecko „revolut-euro” nie zwraca ceny — brak wiarygodnego źródła. Stablecoin ma utrzymywać 1 EUR."
   }
- },
- "crypto:EURR": {
-  "provider": "none",
-  "symbol": null,
-  "currency": "EUR",
-  "note_pl": "Revolut EURR: symbol EURR-USD w Yahoo to inny token (StablR Euro, ok. 1,016 USD, a nie 1 EUR ≈ 1,07 USD), a CoinGecko „revolut-euro” nie zwraca ceny — brak wiarygodnego źródła. Stablecoin ma utrzymywać 1 EUR."
- }
 }
