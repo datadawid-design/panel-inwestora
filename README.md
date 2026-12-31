@@ -8,7 +8,8 @@ Strona: https://datadawid-design.github.io/panel-inwestora/
 
 - **Bez serwera i bez kluczy.** Całość to pliki HTML, CSS i JavaScript publikowane przez GitHub Pages.
 - **Aktualizacja co 24 godziny.** Workflow `.github/workflows/update.yml` uruchamia `updater/update.mjs`, który pobiera notowania z bezpłatnych źródeł publicznych (Yahoo Finance, NBP, CoinGecko, Alternative.me), liczy zmiany i kierunek trendu, zapisuje `data/live.js` i publikuje stronę. Nie korzysta z żadnego modelu językowego ani płatnego API.
-- **Opinie i cenniki** w `data/bundle.js` to migawka z 28.12.2026. Nie odświeżają się same; barometr z każdym dniem nadaje im mniejszą wagę.
+- **Kontrola tygodniowa (co 6+ dni).** Ten sam workflow uruchamia `updater/weekly.mjs`: konsensus analityków spółek (Nasdaq dla USA, BiznesRadar dla GPW — nowe rekomendacje z GPW trafiają do barometru jako opinie), kontrola cenników (czy liczby ze stawki nadal są na stronie cennika; PDF przez `pdftotext`), kontrola adresów opinii i lista nowych publikacji z 7 dni (Google News RSS, bez wpływu na barometr). Wynik: `data/weekly.js`. Bez modelu językowego i bez kluczy; wymuszenie: Actions → Run workflow → „Wymuś kontrolę tygodniową”.
+- **Opinie instytucji** (banki, domy maklerskie, stratedzy) w `data/bundle.js` to migawka z 28.12.2026 — ich ocena wymaga przeczytania tekstu, więc automat tylko sprawdza adresy; barometr z każdym dniem nadaje im mniejszą wagę.
 - **Część prywatna** (decyzje, kwoty, komentarze osobiste) jest w `data/bundle.js` zaszyfrowana: AES-256-GCM, klucz z hasła przez PBKDF2-SHA256 (600 000 iteracji). Odszyfrowanie odbywa się w przeglądarce; hasła nie ma w repozytorium.
 
 ## Ręczne uruchomienie

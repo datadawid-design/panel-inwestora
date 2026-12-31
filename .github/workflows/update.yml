@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 5 * * *'      # codziennie 05:17 UTC (06:17 lub 07:17 czasu warszawskiego)
   workflow_dispatch:
+    inputs:
+      weekly_force:
+        description: 'Wymuś kontrolę tygodniową opinii i cenników (zwykle co 6+ dni)'
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -24,18 +29,26 @@ jobs:
         with:
           node-version: 20
       - name: Testy aktualizatora
-        run: node --test updater/test.mjs
+        run: node --test updater/test.mjs updater/test-weekly.mjs
       - name: Pobranie notowań (bez kluczy i bez modelu)
         if: github.event_name != 'push'
         run: |
           node updater/update.mjs || echo "::warning::Aktualizacja notowań nie powiodła się — strona zostaje z poprzednimi danymi"
-      - name: Zapis nowych notowań w repozytorium
+      - name: Kontrola tygodniowa — konsensus, cenniki, adresy opinii (co 6+ dni, bez modelu i kluczy)
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || echo "::warning::Brak pdftotext — cenniki w PDF zostaną pominięte"
+          node updater/weekly.mjs ${{ inputs.weekly_force && '--force' || '' }} || echo "::warning::Kontrola tygodniowa nie powiodła się — zostaje poprzedni wynik"
+      - name: Zapis nowych danych w repozytorium
         if: github.event_name != 'push'
         run: |
           git config user.name "panel-bot"
           git config user.email "panel-bot@users.noreply.github.com"
           git add data/live.js data/live.json data/track.json data/history.json
-          git diff --cached --quiet || git commit -m "Notowania $(date -u +%F)"
+          [ -f data/weekly.json ] && git add data/weekly.js data/weekly.json
+          MSG="Notowania $(date -u +%F)"
+          git diff --cached --quiet -- data/weekly.json || MSG="$MSG + kontrola tygodniowa"
+          git diff --cached --quiet || git commit -m "$MSG"
           git push
       - name: Złożenie strony
         run: |

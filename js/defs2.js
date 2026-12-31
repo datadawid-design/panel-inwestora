@@ -88,7 +88,7 @@
     source: function () { return { text: SRC_TREND }; }, scopeNote: H.NA_RS });
 
   /* ================= BAROMETR ================= */
-  H.kpi('k_b_age', 'barometer', 'Wiek migawki opinii', function (v) { var d = days(v.opinionsAsOf, v.asOf); return { value: d, unit: d === 1 ? 'dzień' : 'dni', note: 'opinie zebrano ' + v.opinionsAsOf + '; z wiekiem ważą mniej' }; }, H.SRC_OPINIONS, H.NA_ALL);
+  /* k_b_age zastąpiony kaflem k_b_week (data kontroli tygodniowej i data opinii instytucji). */
   H.kpi('k_b_same', 'barometer', 'Opinie zgodne z trendem', function (v) { var a = v.items.filter(function (i) { return i.agree !== 'nd'; }); return { value: a.filter(function (i) { return i.agree === 'same'; }).length, note: 'z ' + a.length + ' pozycji mających oba sygnały' }; }, SRC_TREND);
   H.kpi('k_b_opp', 'barometer', 'Opinie sprzeczne z trendem', function (v) { var a = v.items.filter(function (i) { return i.agree === 'opp'; }); return { value: a.length, note: a.length ? 'np. ' + a.slice(0, 3).map(function (i) { return i.ticker || i.name; }).join(', ') : 'brak przy tych filtrach' }; }, SRC_TREND);
   H.kpi('k_b_fg', 'barometer', 'Nastroje krypto (Fear & Greed)', function (v) { var f = v.live && v.live.macro && v.live.macro.fear_greed; var PL = { 'Extreme Fear': 'skrajny strach', 'Fear': 'strach', 'Neutral': 'neutralnie', 'Greed': 'chciwość', 'Extreme Greed': 'skrajna chciwość' }; return { value: f ? f.v : null, note: f ? (PL[f.label] || f.label) + ' · skala 0–100 · ' + f.d : 'brak odczytu' }; }, SRC_LIVE, H.NA_ALL);
@@ -173,7 +173,7 @@
     source: function (v) { return { text: SRC_VENUES, links: H.linksFrom(vc(v).rates, 'url', 60) }; }, scopeNote: H.NA_ALL });
 
   defs.push({ id: 'v_rates', tab: 'venues', title: 'Stawki z cenników', w: 60, h: 15, viz: { type: 'table', sort: null, pageSize: 8 }, options: { types: ['table'] },
-    result: function (v) { var c = vc(v); return { columns: [{ key: 'venue', label: 'Gdzie', type: 'text' }, { key: 'what', label: 'Opłata', type: 'text', wrap: true }, { key: 'value', label: 'Stawka', type: 'text', wrap: true, wide: true, clamp: 3 }, { key: 'src', label: 'Cennik', type: 'link', urlKey: 'url' }, { key: 'url', label: 'Adres cennika', type: 'text', hidden: true }, { key: 'checked', label: 'Sprawdzono', type: 'date' }, { key: 'confidence', label: 'Pewność', type: 'conf' }], rows: c.rates.map(function (r) { r.src = T.safeUrl(r.url) ? T.host(r.url) : ''; return r; }), note: c.label + ': ' + c.rates.length + ' stawek. Pewność poniżej 90 oznacza, że stawka wynika z interpretacji tabeli albo strona nie pokazała jej wprost.', empty: 'Brak stawek dla tej kategorii.' }; },
+    result: function (v) { var c = vc(v); return { columns: [{ key: 'venue', label: 'Gdzie', type: 'text' }, { key: 'what', label: 'Opłata', type: 'text', wrap: true }, { key: 'value', label: 'Stawka', type: 'text', wrap: true, wide: true, clamp: 3 }, { key: 'src', label: 'Cennik', type: 'link', urlKey: 'url' }, { key: 'url', label: 'Adres cennika', type: 'text', hidden: true }, { key: 'checked', label: 'Sprawdzono', type: 'date' }, { key: 'auto', label: 'Kontrola tygodniowa', type: 'text', wrap: true }, { key: 'confidence', label: 'Pewność', type: 'conf' }], rows: c.rates.map(function (r) { r.src = T.safeUrl(r.url) ? T.host(r.url) : ''; return r; }), note: c.label + ': ' + c.rates.length + ' stawek. Pewność poniżej 90 oznacza, że stawka wynika z interpretacji tabeli albo strona nie pokazała jej wprost.' + (root.PANEL_WEEKLY ? ' Kontrola tygodniowa ' + root.PANEL_WEEKLY.date + ': automat otwiera cennik i sprawdza, czy liczby ze stawki nadal na nim są; „do sprawdzenia” znaczy, że stawka mogła się zmienić.' : ''), empty: 'Brak stawek dla tej kategorii.' }; },
     source: function (v) { return { text: SRC_VENUES, links: H.linksFrom(vc(v).rates, 'url', 120) }; }, scopeNote: H.NA_ALL });
 
   defs.push({ id: 'v_notes', tab: 'venues', title: 'Wnioski, zastrzeżenia i braki', w: 60, h: 12, viz: { type: 'cards' }, options: { types: ['cards', 'table'] },
@@ -232,7 +232,7 @@
   defs.push({ id: 'pipeline', tab: 'method', title: 'Skąd biorą się liczby i jak często się zmieniają', w: 60, h: 8, viz: { type: 'cards' }, options: { types: ['cards', 'table'] }, typeLabels: { cards: 'Schemat' }, boxClass: 'steps',
     result: function (v) { var L = v.live, n = v.sources.length;
       var rows = [
-        { h: 'Opinie i analizy', t: n + ' opinii z ' + v.uniqueSources + ' niezależnych źródeł, każda z adresem i datą.', k: 'Migawka z ' + v.opinionsAsOf + '. Nie odświeża się sama.', c: INK.action },
+        { h: 'Opinie i analizy', t: n + ' opinii z ' + v.uniqueSources + ' niezależnych źródeł, każda z adresem i datą.', k: 'Migawka z ' + v.opinionsAsOf + '. Co tydzień automat odświeża konsensus spółek, sprawdza cenniki i adresy opinii.', c: INK.action },
         { h: 'Notowania', t: L ? 'Ostatnio pobrano ' + L.ok + ' z ' + L.total + ' serii. ' + L.noFeed + ' pozycji nie ma notowań dziennych.' : 'Brak pliku z notowaniami.', k: 'Co 24 godziny, automatycznie.', c: '#60A5FA' },
         { h: 'Trend z notowań', t: 'Jawny wzór na średnich 50 i 200 sesji, zmianie rocznej i RSI. Pokazywany obok opinii.', k: 'Przeliczany przy każdej aktualizacji.', c: INK.violet },
         { h: 'Barometr', t: 'Średnia ocen źródeł ważona świeżością. Opinie starsze niż 30, 90 i 180 dni ważą 0,8, 0,5 i 0,25; za świeże uznajemy te do 90 dni.', k: 'Wagi zmieniają się codziennie.', c: INK.hold },
@@ -250,17 +250,33 @@
         if (L.fx.USDPLN) rows.push({ k: 'USD/PLN', val: fmt(L.fx.USDPLN.v, 4), note: L.fx.USDPLN.src + ' · ' + L.fx.USDPLN.d, c: '#60A5FA' });
         if (L.fx.EURPLN) rows.push({ k: 'EUR/PLN', val: fmt(L.fx.EURPLN.v, 4), note: L.fx.EURPLN.src + ' · ' + L.fx.EURPLN.d, c: '#60A5FA' });
         if (L.macro.nbp_gold_pln_g) rows.push({ k: 'Złoto NBP, 1 g', val: zl(L.macro.nbp_gold_pln_g.v, 2), note: L.macro.nbp_gold_pln_g.d, c: M.classColor('metals') });
+        var W = root.PANEL_WEEKLY;
+        if (W) { var ws = W.summary, wage = (Date.now() - Date.parse(W.generated_at)) / 86400000;
+          rows.push({ k: 'Kontrola tygodniowa', val: dt(W.generated_at), note: wage < 9 ? 'aktualna (mniej niż 9 dni)' : 'starsza niż 9 dni — sprawdź, czy automat działa', c: wage < 9 ? INK.buy : INK.hold });
+          rows.push({ k: 'Cenniki potwierdzone', val: ws.costs_ok + ' z ' + ws.costs_total, note: ws.costs_check + ' do sprawdzenia, ' + ws.costs_blocked + ' stron blokuje automat', c: ws.costs_check ? INK.hold : INK.buy });
+          rows.push({ k: 'Konsensus spółek', val: ws.consensus_ok + ' z ' + ws.consensus_total, note: 'Nasdaq (USA) i BiznesRadar (GPW)', c: ws.consensus_ok < ws.consensus_total ? INK.hold : INK.buy });
+          rows.push({ k: 'Martwe adresy opinii', val: String(ws.links_dead), note: 'z ' + ws.links_total + ' sprawdzonych', c: ws.links_dead ? INK.hold : INK.buy }); }
         rows.push({ k: 'Bez notowań dziennych', val: String(L.noFeed), note: 'obligacje detaliczne, ceny mieszkań, kolekcje', c: '#94A3B8' });
       }
       return { columns: [{ key: 'k', label: 'Wskaźnik', type: 'text' }, { key: 'val', label: 'Wartość', type: 'text' }, { key: 'note', label: 'Opis', type: 'text', wrap: true }], rows: rows, aggregated: true, empty: 'Brak pliku z notowaniami — panel pokazuje wyłącznie migawkę z ' + v.opinionsAsOf + '.' }; },
     card: function (r, h) { return h.el('div', { class: 'pulse-card', style: '--c:' + r.c }, [h.el('div', { class: 'top', text: r.k }), h.el('div', { class: 'big', text: r.val }), h.el('div', { class: 'rowk' }, [h.el('span', { text: r.note })])]); },
     source: function (v) { return { text: SRC_LIVE + (v.live && v.live.method ? '\n\n' + v.live.method : '') }; }, scopeNote: H.NA_ALL });
 
+  /* ---------- kontrola tygodniowa ---------- */
+  function wk() { return root.PANEL_WEEKLY || null; }
+  defs.push({ id: 'b_news', tab: 'barometer', title: 'Nowe publikacje z ostatnich 7 dni', w: 60, h: 14, viz: { type: 'table', sort: { key: 'date', dir: 'desc' }, pageSize: 8 }, options: { types: ['table'] },
+    result: function (v) { var W = wk(), rows = [];
+      if (W) Object.keys(W.news || {}).forEach(function (cid) { if (v.classes.some(function (c) { return c.id === cid && c.on === false; })) return; (W.news[cid] || []).forEach(function (n) { rows.push({ title: n.title, url: n.url, source: n.source, date: n.date, classId: cid, classLabel: M.classLabel ? M.classLabel(cid) : cid }); }); });
+      return { columns: [{ key: 'title', label: 'Tytuł', type: 'link', urlKey: 'url', wrap: true, wide: true }, { key: 'url', label: 'Adres', type: 'text', hidden: true }, { key: 'source', label: 'Wydawca', type: 'text' }, { key: 'date', label: 'Data', type: 'date' }, { key: 'classLabel', label: 'Klasa', type: 'text' }],
+        rows: rows, note: W ? 'Lista do przeczytania z kontroli ' + W.date + ' (Google News, ostatnie 7 dni). Automat nie ocenia tych tekstów, więc nie wpływają na barometr.' : '', empty: 'Brak pliku kontroli tygodniowej.' }; },
+    source: function () { var W = wk(); return { text: W ? W.method_pl : 'Brak pliku kontroli tygodniowej.' }; }, scopeNote: H.NA_RS });
+  H.kpi('k_b_week', 'barometer', 'Kontrola tygodniowa', function () { var W = wk(); if (!W) return { value: 'brak', note: 'automat jeszcze się nie uruchomił' }; var s = W.summary; return { value: W.date.split('-').reverse().join('.'), note: 'konsensus ' + s.consensus_ok + '/' + s.consensus_total + ' spółek · cenniki ' + s.costs_ok + '/' + s.costs_total + ' potwierdzonych · opinie instytucji z ' + W.opinions_as_of.split('-').reverse().join('.') }; }, 'Cotygodniowa kontrola na serwerach GitHuba: konsensus analityków spółek, cenniki i adresy opinii. Bez modelu językowego i bez kluczy.', H.NA_ALL);
+
   /* ---------- kolejność kafli na zakładkach ---------- */
   var ORDER = {
     overview: ['k_classes', 'k_items', 'k_sources', 'k_conf', 'baro_classes', 'pulse', 'confirmed', 'heat', 'attention', 'perf_classes', 'summaries'],
     trends: ['movers', 'trend_dist', 'ranking', 'detail', 'history'],
-    barometer: ['k_b_age', 'k_b_same', 'k_b_opp', 'k_b_fg', 'op_donut', 'baro_dist', 'op_vs_trend', 'backtest', 'baro_parts', 'baro_items', 'sources'],
+    barometer: ['k_b_week', 'k_b_same', 'k_b_opp', 'k_b_fg', 'op_donut', 'baro_dist', 'op_vs_trend', 'backtest', 'baro_parts', 'baro_items', 'b_news', 'sources'],
     venues: ['v_k_n', 'v_k_rates', 'v_k_best', 'v_k_cheap', 'v_winners', 'v_rank', 'v_radar', 'v_weights', 'v_cost', 'v_rates', 'v_notes'],
     me: ['k_platforms', 'k_tx', 'k_acc', 'k_int', 'me_bullets', 'me_amounts', 'decisions', 'engagement', 'timeline', 'platforms', 'realestate_me', 'interests'],
     method: ['pipeline', 'live_status']

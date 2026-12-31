@@ -185,7 +185,7 @@
       var src = t.def.source(state.view, state.ctx) || {};
       body.appendChild(el('p', { class: 'field lab', text: 'Dane tego kafla nie pochodzą z zapytania SQL. Poniżej faktyczne pochodzenie.' }));
       body.appendChild(el('div', { class: 'codeblock', id: 'src-text', tabindex: '0', text: src.text || 'Brak opisu źródła.' }));
-      body.appendChild(el('dl', { class: 'kv' }, [el('dt', { text: 'Notowania pobrano' }), el('dd', { text: LIVE && LIVE.generated_at ? new Date(LIVE.generated_at).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }) + ' (czas warszawski)' : 'brak pliku z notowaniami' }), el('dt', { text: 'Opinie i cenniki zebrano' }), el('dd', { text: D.as_of }), el('dt', { text: 'Migawka zbudowana' }), el('dd', { text: new Date(D.built_at).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }) + ' (czas warszawski)' }), el('dt', { text: 'Wiersze w kaflu' }), el('dd', { text: String(res.rows.length) })]));
+      body.appendChild(el('dl', { class: 'kv' }, [el('dt', { text: 'Notowania pobrano' }), el('dd', { text: LIVE && LIVE.generated_at ? new Date(LIVE.generated_at).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }) + ' (czas warszawski)' : 'brak pliku z notowaniami' }), el('dt', { text: 'Opinie i cenniki zebrano' }), el('dd', { text: D.as_of }), el('dt', { text: 'Kontrola tygodniowa' }), el('dd', { text: D.weekly ? D.weekly.date : 'brak' }), el('dt', { text: 'Migawka zbudowana' }), el('dd', { text: new Date(D.built_at).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }) + ' (czas warszawski)' }), el('dt', { text: 'Wiersze w kaflu' }), el('dd', { text: String(res.rows.length) })]));
       body.appendChild(el('p', { class: 'field why', text: 'Filtry i obliczenia (mediany, barometr) są stosowane lokalnie na tej migawce.' }));
       if (src.links && src.links.length) { body.appendChild(el('p', { class: 'field lab', text: 'Adresy źródłowe (' + src.links.length + ')' })); var ul = el('ol', { class: 'insp-list' }); src.links.forEach(function (l) { ul.appendChild(el('li', {}, [el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', text: (l.title ? l.title + ' — ' : '') + T.host(l.url) })])); }); body.appendChild(ul); }
       acts.appendChild(el('button', { class: 'btn', type: 'button', text: 'Kopiuj opis źródła', onclick: function () { copyText(src.text || ''); } }));
@@ -309,7 +309,7 @@
     chip.textContent = '';
     chip.appendChild(el('i', { 'aria-hidden': 'true' }));
     chip.appendChild(el('span', {}, [age === null ? 'Brak notowań dziennych' : 'Notowania: ', age === null ? null : el('b', { text: new Date(when).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) }), age !== null && age > 48 ? ' · starsze niż 48 godz.' : '']));
-    $('fresh').textContent = (LIVE && LIVE.generated_at ? 'Notowania odświeżane co 24 godz. · ' : 'Statyczna migawka · ') + 'Opinie i cenniki: stan na ' + D.as_of.split('-').reverse().join('.') + (D.unlocked ? ' · Część prywatna odblokowana' : '');
+    $('fresh').textContent = (LIVE && LIVE.generated_at ? 'Notowania odświeżane co 24 godz. · ' : 'Statyczna migawka · ') + (D.weekly ? 'Konsensus i cenniki sprawdzane co tydzień (ostatnio ' + D.weekly.date.split('-').reverse().join('.') + ') · Opinie instytucji: ' + D.as_of.split('-').reverse().join('.') : 'Opinie i cenniki: stan na ' + D.as_of.split('-').reverse().join('.')) + (D.unlocked ? ' · Część prywatna odblokowana' : '');
   }
 
 

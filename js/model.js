@@ -162,7 +162,7 @@
       });
       rows.sort(function (a, b) { return (b.total === null ? -1 : b.total) - (a.total === null ? -1 : a.total) || String(a.name).localeCompare(String(b.name), 'pl'); });
       rows.forEach(function (r, i) { r.rank = r.total === null ? null : i + 1; });
-      var rates = []; rows.forEach(function (r) { r.costs.forEach(function (c) { rates.push({ venue: r.name, venueId: r.id, classId: cid, classLabel: meta.label, what: c.what_pl || '', value: c.value_pl || '', url: c.source_url || '', checked: c.checked || '', confidence: num(c.confidence) }); }); });
+      var rates = []; rows.forEach(function (r) { r.costs.forEach(function (c) { rates.push({ venue: r.name, venueId: r.id, classId: cid, classLabel: meta.label, what: c.what_pl || '', value: c.value_pl || '', url: c.source_url || '', checked: c.checked || '', auto: c.auto_pl || '', confidence: num(c.confidence) }); }); });
       out[cid] = { id: cid, label: meta.label, color: meta.color, short: meta.short, summary: d.summary_pl || '', basket: typeof d.basket_pl === 'string' ? d.basket_pl : '', rows: rows, rates: rates,
         claims: arr(d.claims).map(function (c) { return claimRow(c, cid, 'Gdzie kupić: ' + meta.label); }), gaps: arr(d.gaps).map(String), storage: arr(d.storage_costs), transfer: d.transfer_from_nn_pl || null, costPartial: partial };
     });
