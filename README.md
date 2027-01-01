@@ -4,6 +4,12 @@ Statyczna strona z przeglądem siedmiu klas aktywów: trendy, barometr opinii (k
 
 Strona: https://datadawid-design.github.io/panel-inwestora/
 
+## iPhone
+
+Otwórz powyższy adres w Safari. Wybierz Udostępnij → Do ekranu głównego → Otwórz jako aplikację www → Dodaj. Ikona „Inwestor” uruchamia panel w osobnym oknie. Do instalacji użyj zwykłego adresu strony, bez fragmentu z hasłem.
+
+Notowania i kontrola tygodniowa nadal powstają na GitHubie, niezależnie od telefonu. Po powrocie do panelu aplikacja sprawdza opublikowane pliki JSON i uwzględnia tylko nowsze dane. Przy braku sieci może skorzystać z kopii strony zapisanej przez przeglądarkę. Datę notowań widać w nagłówku. Po zmianie listy plików w powłoce uaktualnij listę i wersję w `sw.js`.
+
 ## Jak to działa
 
 - **Bez serwera i bez kluczy.** Całość to pliki HTML, CSS i JavaScript publikowane przez GitHub Pages.

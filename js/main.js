@@ -2,6 +2,8 @@
 (function (root) {
   'use strict';
   var D = root.PANEL_DATA, LIVE = root.PANEL_LIVE || null, PV = root.PanelPrivate, M = root.Model, T = root.Tiles, el = T.el, defs = root.PanelDefs.defs, tabs = root.PanelDefs.tabs;
+  var snapshot = D;
+  D = root.PANEL_DATA = root.withWeekly(snapshot, root.PANEL_WEEKLY);
   var $ = function (id) { return document.getElementById(id); };
   var state = { tab: 'overview', filters: M.defaultFilters(), view: null, ctx: { selected: null, venueClass: 'etf', venueAll: false, heatMetric: 'm1' }, undo: [], dock: null, menu: null };
   var tiles = {}, boards = {};
@@ -44,6 +46,7 @@
   function setTab(id, user) {
     if (state.dock) closeDock(false);
     state.tab = id;
+    document.dispatchEvent(new CustomEvent('panel-tab', { detail: id }));
     tabs.forEach(function (tb) { var on = tb.id === id, b = $('tab-' + tb.id); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; boards[tb.id].hidden = !on; });
     layout(true);
     if (user) window.scrollTo(0, 0);
@@ -65,7 +68,7 @@
       var focused = focusId === t.def.id;
       t.slot.classList.toggle('focused', focused);
       if (focusId && !focused) { t.destroyChart(); return; }
-      var dw = W >= 1100 ? t.def.w : (W >= 580 ? (t.def.kind === 'kpi' ? 30 : 60) : 60);
+      var dw = W >= 1100 ? t.def.w : (t.def.kind === 'kpi' && W >= 344 ? 30 : 60);
       var w = focused ? 60 : (t.w === null ? dw : t.w);
       w = Math.max(t.minCols(W), Math.min(60, w));
       var h = t.h === null ? t.def.h : t.h;
@@ -92,6 +95,7 @@
   /* ---------- filtry ---------- */
   function buildFilters() {
     var box = $('filters'); box.textContent = '';
+    $('filter-toggle').classList.toggle('active', M.filtersChanged(state.filters));
     var f = state.filters, all = state.view.classes;
     box.appendChild(dropdown('class', 'Klasa aktywów', f.classes ? f.classes.length + ' wybrane' : 'Wszystkie', !!f.classes, function (pop) {
       var row = el('div', { class: 'row' }, [el('button', { class: 'btn link', type: 'button', text: 'Zaznacz wszystkie', onclick: function () { state.filters.classes = null; apply(true); } }), el('button', { class: 'btn link', type: 'button', text: 'Wyczyść', onclick: function () { state.filters.classes = []; apply(true); } })]);
@@ -278,8 +282,9 @@
   function remember(v) { try { if (v) root.localStorage.setItem(KEY_STORE, v); else root.localStorage.removeItem(KEY_STORE); } catch (e) { /* pamięć niedostępna */ } }
   function tryUnlock(pass, keep) {
     if (!D.locked || !PV) return Promise.reject(new Error('Ta wersja panelu nie zawiera części prywatnej.'));
-    return PV.unlock(D, pass).then(function (full) {
-      D = full; root.PANEL_DATA = full;
+    return PV.unlock(snapshot, pass).then(function (full) {
+      snapshot = full;
+      D = root.PANEL_DATA = root.withWeekly(snapshot, root.PANEL_WEEKLY);
       if (keep) remember(PV.normalize(pass));
       state.view = M.build(D, state.filters, LIVE);
       document.body.classList.add('unlocked');
@@ -313,6 +318,44 @@
   }
 
 
+  /* Pobierz opublikowane dane po powrocie do aplikacji. Nie uruchamia aktualizatora. */
+  var syncing = false, checked = 0;
+  async function readFeed(name, current) {
+    var response = await fetch('./data/' + name + '.json', {cache: 'no-cache'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    var feed = await response.json(), date = Date.parse(feed.generated_at);
+    if (feed.schema !== 1 || !Number.isFinite(date) ||
+        (name === 'live' ? !feed.items || !feed.classes : !feed.date || !feed.summary)) {
+      throw new Error('Niepełne dane');
+    }
+    return !current || date > Date.parse(current.generated_at) ? feed : null;
+  }
+  async function syncFeeds(force) {
+    if (syncing || document.hidden) return;
+    var status = $('sync-status');
+    updateChip();
+    if (!navigator.onLine) { status.textContent = 'Offline · ostatni zapis'; return; }
+    if (!force && Date.now() - checked < 60000) return;
+    syncing = true;
+    try {
+      var feeds = await Promise.allSettled([readFeed('live', LIVE), readFeed('weekly', root.PANEL_WEEKLY)]);
+      var live = feeds[0].value, weekly = feeds[1].value;
+      if (live || weekly) {
+        var next = weekly ? root.withWeekly(snapshot, weekly) : D;
+        var view = M.build(next, state.filters, live || LIVE);
+        if (weekly) { root.PANEL_WEEKLY = weekly; root.PANEL_DATA = D = next; }
+        if (live) root.PANEL_LIVE = LIVE = live;
+        state.view = view;
+        updateChip(); layout(true);
+        if (state.dock) renderDock();
+      }
+      var ok = feeds.every(function (feed) { return feed.status === 'fulfilled'; });
+      status.textContent = ok ? '' : 'Nie udało się sprawdzić części danych';
+      if (ok) checked = Date.now();
+    } catch (e) { status.textContent = 'Nie udało się sprawdzić danych'; }
+    finally { syncing = false; }
+  }
+
   /* ---------- start ---------- */
   function init() {
     if (!D || !D.classes) { $('boards').appendChild(el('p', { class: 'state', text: 'Nie udało się wczytać migawki danych.' })); return; }
@@ -326,6 +369,11 @@
     window.addEventListener('resize', onResize);
     if (root.ResizeObserver) new ResizeObserver(onResize).observe(ws);
     setTab('overview', false);
+    window.addEventListener('online', function () { syncFeeds(true); });
+    window.addEventListener('offline', function () { $('sync-status').textContent = 'Offline · ostatni zapis'; });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) syncFeeds(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncFeeds(); });
+    if (!navigator.onLine || !LIVE || !D.weekly || Date.now() - Date.parse(LIVE.generated_at) > 86400000) syncFeeds();
     lastW = boards[state.tab].getBoundingClientRect().width;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(true); });
     /* klucz w adresie (#k=…) albo zapamiętany na urządzeniu → odblokuj bez pytania */

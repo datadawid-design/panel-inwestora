@@ -3,8 +3,14 @@
    Opinie: oznacza martwe adresy. Nowe publikacje: tylko do wyświetlenia, barometr ich nie liczy. */
 (function (root) {
   'use strict';
-  var D = root.PANEL_DATA, Wk = root.PANEL_WEEKLY;
-  if (!D || !Wk) return;
+  // Always start from the original snapshot, never from last week's opinions.
+  root.withWeekly = function (snapshot, weekly) {
+    if (!snapshot || !weekly) return snapshot;
+    var copy = JSON.parse(JSON.stringify(snapshot));
+    overlay(copy, weekly);
+    return copy;
+  };
+  function overlay(D, Wk) {
   D.weekly = Wk;
   var stocks = D.classes && D.classes.stocks;
   if (stocks && Wk.consensus) (stocks.items || []).forEach(function (it) {
@@ -43,4 +49,5 @@
       });
     });
   });
+  }
 })(typeof self !== 'undefined' ? self : this);

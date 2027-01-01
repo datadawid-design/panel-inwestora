@@ -218,23 +218,40 @@
         return ds;
       });
       var horizontal = kind === 'hbar';
+      var compactBars = horizontal && body.clientWidth < 480;
       var valAxis = { beginAtZero: kind !== 'line' && kind !== 'scatter', grid: { color: INK.grid }, border: { display: false }, ticks: { color: INK.muted, font: { size: 12 }, callback: function (v) { return withUnit(fmtNum(v, Math.abs(v) < 10 && d > 0 ? d : 0), unit); } }, title: { display: !!cfg.yTitle, text: cfg.yTitle || '', color: INK.muted, font: { size: 12 } } };
       if (cfg.min !== undefined) valAxis.min = cfg.min; if (cfg.max !== undefined) valAxis.max = cfg.max;
       var catAxis = { grid: { display: false }, border: { color: INK.border }, ticks: { color: INK.muted, font: { size: 12 }, autoSkip: kind === 'line', maxRotation: horizontal ? 0 : 50, callback: function (v) { var l = this.getLabelForValue(v); return typeof l === 'string' && l.length > (horizontal ? 38 : 22) ? l.slice(0, horizontal ? 37 : 21) + '…' : l; } } };
       var scales = kind === 'scatter' ? { x: Object.assign({}, valAxis, { beginAtZero: false, title: { display: true, text: (colBy[xKey] && colBy[xKey].label) || xKey, color: INK.muted, font: { size: 12 } }, ticks: { color: INK.muted, font: { size: 12 }, stepSize: cfg.xStep || 1 } }), y: Object.assign({}, valAxis, { title: { display: true, text: (colBy[yKeys[0]] && colBy[yKeys[0]].label) || '', color: INK.muted, font: { size: 12 } } }) }
         : horizontal ? { x: valAxis, y: catAxis } : { x: catAxis, y: valAxis };
       if (kind === 'stacked') { scales.x.stacked = true; scales.y.stacked = true; }
+      if (compactBars) {
+        catAxis.ticks.callback = function (v) {
+          var label = String(this.getLabelForValue(v)), ctx = this.chart.ctx;
+          var width = Math.floor(body.clientWidth * 0.32);
+          ctx.save(); ctx.font = '12px ' + getComputedStyle(document.body).fontFamily;
+          var short = label;
+          while (short && ctx.measureText(short + (short === label ? '' : '…')).width > width) short = short.slice(0, -1);
+          ctx.restore();
+          return short === label ? label : short + '…';
+        };
+        valAxis.ticks.maxTicksLimit = 3;
+      }
       var labelPlugin = { id: 'vals', afterDatasetsDraw: function (chart) {
         if (!cfg.labels || kind === 'line' || kind === 'scatter' || kind === 'stacked') return;
         var ctx = chart.ctx; ctx.save(); ctx.font = '12px ' + getComputedStyle(document.body).fontFamily; ctx.fillStyle = INK.text;
         chart.data.datasets.forEach(function (ds, di) { chart.getDatasetMeta(di).data.forEach(function (bar, i) { var v = ds.data[i]; if (v === null || v === undefined) return; var txt = withUnit(fmtNum(v, d), unit);
+          if (compactBars && chart.data.datasets.length === 1) {
+            ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+            ctx.fillText(txt, chart.width - 1, bar.y, 58); return;
+          }
           if (horizontal) { ctx.textAlign = v >= 0 ? 'left' : 'right'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bar.x + (v >= 0 ? 4 : -4), bar.y); } else { ctx.textAlign = 'center'; ctx.textBaseline = v >= 0 ? 'bottom' : 'top'; ctx.fillText(txt, bar.x, bar.y + (v >= 0 ? -3 : 3)); } }); });
         ctx.restore();
       } };
       var chart = new root.Chart(canvas, {
         type: kind === 'line' ? 'line' : kind === 'scatter' ? 'scatter' : 'bar',
         data: { labels: rows.map(function (r) { return String(r[xKey]); }), datasets: datasets },
-        options: { responsive: false, maintainAspectRatio: false, animation: false, indexAxis: horizontal ? 'y' : 'x', layout: { padding: { right: horizontal && cfg.labels ? 64 : 8, top: cfg.labels && !horizontal ? 18 : 4, left: horizontal && cfg.labels && rows.some(function (r) { return Number(r[yKeys[0]]) < 0; }) ? 56 : 0 } },
+        options: { responsive: false, maintainAspectRatio: false, animation: false, indexAxis: horizontal ? 'y' : 'x', layout: { padding: { right: horizontal && cfg.labels ? 64 : 8, top: cfg.labels && !horizontal ? 18 : 4, left: horizontal && !compactBars && cfg.labels && rows.some(function (r) { return Number(r[yKeys[0]]) < 0; }) ? 56 : 0 } },
           interaction: { mode: kind === 'scatter' ? 'nearest' : 'index', intersect: false, axis: horizontal ? 'y' : 'x' },
           plugins: { legend: { display: false }, tooltip: { callbacks: {
             title: function (items) { if (kind === 'scatter') { var r = items[0].raw._r; return r.name || r.label || ''; } return items[0].label; },
@@ -336,11 +353,14 @@
     var type = this.activeCfg().type || 'table';
     var head = this.el.querySelector('.tile-header').offsetHeight, foot = this.footer.offsetHeight ? this.footer.offsetHeight + 8 : 0;
     var bodyNeed = BODY_MIN[type] || 150;
+    if (type === 'kpi' && window.matchMedia('(max-width: 760px)').matches) {
+      return Math.ceil((head + Math.max(36, this.body.firstElementChild?.offsetHeight || 0) + this.footer.offsetHeight + 54) / 32);
+    }
     if (this.body.classList.contains('flow')) bodyNeed = Math.max(bodyNeed, this.body.scrollHeight);
     if (this.needGrow) bodyNeed = Math.max(bodyNeed, this.body.clientHeight + this.needGrow);
     return Math.ceil((head + 8 + bodyNeed + foot + 32 + 2 + 16) / 32);
   };
-  Tile.prototype.minCols = function (boardW) { var px = this.def.kind === 'kpi' ? 200 : 300; return Math.min(60, Math.ceil((px + 16) / (boardW / 60))); };
+  Tile.prototype.minCols = function (boardW) { var px = this.def.kind === 'kpi' ? (boardW < 580 ? 156 : 200) : 300; return Math.min(60, Math.ceil((px + 16) / (boardW / 60))); };
   Tile.prototype.updateHandleLabel = function () { this.handle.setAttribute('aria-label', 'Zmień rozmiar kafla „' + this.title() + '”. Obecnie ' + (this.effW || '?') + ' z 60 kolumn i ' + (this.effH || '?') + ' wierszy. Strzałki zmieniają rozmiar, Home przywraca domyślny.'); };
 
   function bindResize(t) {
